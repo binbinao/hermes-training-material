@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="6" fill="#C9A227"/>
+
+  <!-- Header -->
+  <text x="64" y="80" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="16" fill="#6B7280" letter-spacing="4">第 1 期 · 认识 Hermes Agent · P02</text>
+  <text x="64" y="128" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="38" font-weight="700" fill="#1E3A5F">为什么这门课从“认识”开始？</text>
+  <text x="64" y="170" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="22" fill="#4A5568">先建立正确预期，后面才会用得稳。</text>
+  <line x1="64" y1="196" x2="240" y2="196" stroke="#C9A227" stroke-width="4"/>
+
+  <!-- Three columns -->
+  <g id="card-task">
+    <rect x="64" y="240" width="376" height="380" fill="#F4F1EB"/>
+    <rect x="64" y="240" width="376" height="6" fill="#1E3A5F"/>
+    <!-- icon: chunk-filled/target -->
+  <g transform="translate(92.0, 276.0) scale(3.0)" fill="#1E3A5F">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 4C5.79086 4 4 5.79086 4 8C4 10.2091 5.79086 12 8 12C10.2091 12 12 10.2091 12 8C12 5.79086 10.2091 4 8 4ZM6 8C6 6.89543 6.89543 6 8 6C9.10457 6 10 6.89543 10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8Z"/>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0ZM2 8C2 4.68629 4.68629 2 8 2C11.3137 2 14 4.68629 14 8C14 11.3137 11.3137 14 8 14C4.68629 14 2 11.3137 2 8Z"/>
+  </g>
+    <text x="92" y="356" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="28" font-weight="700" fill="#1E3A5F">任务定义</text>
+    <text x="92" y="402" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="22" fill="#2D3748">说清楚要 Hermes 完成什么</text>
+    <text x="92" y="436" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="22" fill="#2D3748">输入是什么、给谁看、</text>
+    <text x="92" y="466" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="22" fill="#2D3748">成果用在哪里。</text>
+    <rect x="92" y="540" width="80" height="32" fill="#FFFFFF"/>
+    <text x="132" y="562" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="16" fill="#1E3A5F" text-anchor="middle">起点</text>
+  </g>
+
+  <g id="card-context">
+    <rect x="464" y="240" width="376" height="380" fill="#F4F1EB"/>
+    <rect x="464" y="240" width="376" height="6" fill="#3D5A80"/>
+    <!-- icon: chunk-filled/files -->
+  <g transform="translate(492.0, 276.0) scale(3.0)" fill="#3D5A80">
+    <path d="M11 0H5V12H15V4L11 0Z"/>
+    <path d="M1 4V16H11V14H3V4H1Z"/>
+  </g>
+    <text x="492" y="356" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="28" font-weight="700" fill="#1E3A5F">上下文补充</text>
+    <text x="492" y="402" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="22" fill="#2D3748">把背景、材料、限制条件</text>
+    <text x="492" y="436" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="22" fill="#2D3748">一并给到 Hermes，</text>
+    <text x="492" y="466" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="22" fill="#2D3748">让结果有据可依。</text>
+    <rect x="492" y="540" width="80" height="32" fill="#FFFFFF"/>
+    <text x="532" y="562" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="16" fill="#3D5A80" text-anchor="middle">中段</text>
+  </g>
+
+  <g id="card-verify">
+    <rect x="864" y="240" width="352" height="380" fill="#F4F1EB"/>
+    <rect x="864" y="240" width="352" height="6" fill="#C9A227"/>
+    <!-- icon: chunk-filled/eye -->
+  <g transform="translate(892.0, 276.0) scale(3.0)" fill="#1E3A5F">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M0 8L3.07945 4.30466C4.29638 2.84434 6.09909 2 8 2C9.90091 2 11.7036 2.84434 12.9206 4.30466L16 8L12.9206 11.6953C11.7036 13.1557 9.90091 14 8 14C6.09909 14 4.29638 13.1557 3.07945 11.6953L0 8ZM8 11C9.65685 11 11 9.65685 11 8C11 6.34315 9.65685 5 8 5C6.34315 5 5 6.34315 5 8C5 9.65685 6.34315 11 8 11Z"/>
+  </g>
+    <text x="892" y="356" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="28" font-weight="700" fill="#1E3A5F">结果校验</text>
+    <text x="892" y="402" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="22" fill="#2D3748">由你判断输出是否可用，</text>
+    <text x="892" y="436" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="22" fill="#2D3748">事实、责任、口径必须</text>
+    <text x="892" y="466" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="22" fill="#2D3748">回到原文人工核验。</text>
+    <rect x="892" y="540" width="80" height="32" fill="#FFFFFF"/>
+    <text x="932" y="562" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="16" fill="#C9A227" text-anchor="middle">收口</text>
+  </g>
+
+  <!-- Footer -->
+  <rect x="0" y="688" width="1280" height="32" fill="#F4F1EB"/>
+  <text x="64" y="710" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="14" fill="#6B7280">能力来自“会定义任务 · 会补充上下文 · 会检查结果”</text>
+  <text x="1216" y="710" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="14" fill="#6B7280" text-anchor="end">P02 / 10</text>
+</svg>

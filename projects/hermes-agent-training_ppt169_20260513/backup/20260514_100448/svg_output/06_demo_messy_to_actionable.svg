@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="6" fill="#C9A227"/>
+
+  <text x="64" y="80" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="16" fill="#6B7280" letter-spacing="4">第 1 期 · 认识 Hermes Agent · P06</text>
+  <text x="64" y="128" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="38" font-weight="700" fill="#1E3A5F">现场演示：把一段资料变成行动清单</text>
+  <text x="64" y="170" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="22" fill="#4A5568">看见一次完整的人机协作过程。</text>
+  <line x1="64" y1="196" x2="200" y2="196" stroke="#C9A227" stroke-width="4"/>
+
+  <!-- Left: input -->
+  <g id="step-input">
+    <rect x="64" y="240" width="360" height="380" fill="#F4F1EB"/>
+    <rect x="64" y="240" width="360" height="6" fill="#3D5A80"/>
+    <text x="84" y="284" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="16" fill="#6B7280" letter-spacing="3">01 INPUT</text>
+    <text x="84" y="328" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="28" font-weight="700" fill="#1E3A5F">原始材料</text>
+    <text x="84" y="378" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">· 一段会议记录</text>
+    <text x="84" y="412" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">· 项目背景说明</text>
+    <text x="84" y="446" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">· 已知风险与限制</text>
+    <text x="84" y="480" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">· 期望输出格式</text>
+    <use data-icon="chunk-filled/clipboard" x="84" y="540" width="40" height="40" fill="#3D5A80"/>
+    <text x="140" y="568" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="18" fill="#4A5568">尽量结构化、可粘贴</text>
+  </g>
+
+  <!-- Middle: hermes -->
+  <g id="step-hermes">
+    <rect x="448" y="240" width="384" height="380" fill="#1E3A5F"/>
+    <rect x="448" y="240" width="384" height="6" fill="#C9A227"/>
+    <text x="468" y="284" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="16" fill="#C9A227" letter-spacing="3">02 PROCESS</text>
+    <text x="468" y="328" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="28" font-weight="700" fill="#FFFFFF">Hermes 协作</text>
+    <text x="468" y="378" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#FFFFFF">1. 复述目标确认理解</text>
+    <text x="468" y="412" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#FFFFFF">2. 提取主题、决议、风险</text>
+    <text x="468" y="446" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#FFFFFF">3. 按表格输出，标注依据</text>
+    <text x="468" y="480" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#FFFFFF">4. 提示哪些信息需人工核验</text>
+    <use data-icon="chunk-filled/robot" x="468" y="540" width="40" height="40" fill="#C9A227"/>
+    <text x="524" y="568" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="18" fill="#FFFFFF">不一次给完，逐步澄清</text>
+  </g>
+
+  <!-- Arrow -->
+  <line x1="424" y1="430" x2="448" y2="430" stroke="#C9A227" stroke-width="3"/>
+  <polygon points="448,430 436,422 436,438" fill="#C9A227"/>
+  <line x1="832" y1="430" x2="856" y2="430" stroke="#C9A227" stroke-width="3"/>
+  <polygon points="856,430 844,422 844,438" fill="#C9A227"/>
+
+  <!-- Right: output -->
+  <g id="step-output">
+    <rect x="856" y="240" width="360" height="380" fill="#F4F1EB"/>
+    <rect x="856" y="240" width="360" height="6" fill="#059669"/>
+    <text x="876" y="284" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="16" fill="#6B7280" letter-spacing="3">03 OUTPUT</text>
+    <text x="876" y="328" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="28" font-weight="700" fill="#1E3A5F">行动清单</text>
+    <text x="876" y="378" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">· 摘要 / 关键决议</text>
+    <text x="876" y="412" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">· 待办（含负责人 / 期限）</text>
+    <text x="876" y="446" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">· 风险与待确认问题</text>
+    <text x="876" y="480" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">· 所有结论附原文依据</text>
+    <use data-icon="chunk-filled/circle-checkmark" x="876" y="540" width="40" height="40" fill="#059669"/>
+    <text x="932" y="568" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="18" fill="#4A5568">人工通读 → 入工作流</text>
+  </g>
+
+  <rect x="0" y="688" width="1280" height="32" fill="#F4F1EB"/>
+  <text x="64" y="710" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="14" fill="#6B7280">演示要点：让学员看到“迭代追问”比“一次问完”更稳定。</text>
+  <text x="1216" y="710" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="14" fill="#6B7280" text-anchor="end">P06 / 10</text>
+</svg>

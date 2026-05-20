@@ -1,0 +1,14 @@
+Create a 16:9 Chinese training slide in hand-drawn-edu style. Warm cream paper background, macaron pastel rounded cards, hand-drawn wavy arrows, simple doodle icons, generous whitespace, clear Chinese text.
+
+Headline: 内容生产提示模板
+Subtitle: 让 Hermes 知道“写给谁、为何写、怎么写”
+Bullets:
+- 角色：请作为【场景角色】协助我
+- 目标：这份内容要达成什么效果
+- 受众：面向谁，已有认知是什么
+- 结构：请先给大纲，再写正文
+- 检查：请列出需人工确认的信息
+
+Visual: Prompt template card with five fields, designed like a formal worksheet.
+Layout: form-template
+Rules: no logos, no slide numbers, no photorealistic people, preserve content exactly.

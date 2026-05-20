@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="6" fill="#C9A227"/>
+
+  <text x="64" y="80" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="16" fill="#6B7280" letter-spacing="4">第 1 期 · 认识 Hermes Agent · P04</text>
+  <text x="64" y="128" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="38" font-weight="700" fill="#1E3A5F">5 个基础概念先听懂</text>
+  <text x="64" y="170" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="22" fill="#4A5568">后续每一期都会反复用到。</text>
+  <line x1="64" y1="196" x2="160" y2="196" stroke="#C9A227" stroke-width="4"/>
+
+  <!-- Row 1 -->
+  <g id="c-agent">
+    <rect x="64" y="240" width="376" height="180" fill="#F4F1EB"/>
+    <use data-icon="chunk-filled/robot" x="84" y="260" width="40" height="40" fill="#1E3A5F"/>
+    <text x="140" y="290" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="28" font-weight="700" fill="#1E3A5F">Agent</text>
+    <text x="84" y="340" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">围绕任务行动的 AI 助手，</text>
+    <text x="84" y="370" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">理解你 → 拆任务 → 给结果。</text>
+  </g>
+  <g id="c-chat">
+    <rect x="464" y="240" width="376" height="180" fill="#F4F1EB"/>
+    <use data-icon="chunk-filled/sparkles" x="484" y="260" width="40" height="40" fill="#1E3A5F"/>
+    <text x="540" y="290" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="28" font-weight="700" fill="#1E3A5F">Chat</text>
+    <text x="484" y="340" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">人与 Hermes 协作的入口，</text>
+    <text x="484" y="370" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">用自然语言迭代任务。</text>
+  </g>
+  <g id="c-skill">
+    <rect x="864" y="240" width="352" height="180" fill="#F4F1EB"/>
+    <use data-icon="chunk-filled/bookmark" x="884" y="260" width="40" height="40" fill="#1E3A5F"/>
+    <text x="940" y="290" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="28" font-weight="700" fill="#1E3A5F">Skill</text>
+    <text x="884" y="340" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">把高频任务的方法、步骤、</text>
+    <text x="884" y="370" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">输出格式沉淀为能力包。</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g id="c-context">
+    <rect x="64" y="448" width="576" height="180" fill="#F4F1EB"/>
+    <use data-icon="chunk-filled/files" x="84" y="468" width="40" height="40" fill="#3D5A80"/>
+    <text x="140" y="498" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="28" font-weight="700" fill="#1E3A5F">上下文</text>
+    <text x="84" y="548" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">你提供给 Hermes 的背景、材料、目标和限制。</text>
+    <text x="84" y="578" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">越清楚 → 输出越稳定。</text>
+  </g>
+  <g id="c-verify">
+    <rect x="664" y="448" width="552" height="180" fill="#F4F1EB"/>
+    <use data-icon="chunk-filled/shield-check" x="684" y="468" width="40" height="40" fill="#DC2626"/>
+    <text x="740" y="498" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="28" font-weight="700" fill="#1E3A5F">校验</text>
+    <text x="684" y="548" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">由用户承担的判断环节，</text>
+    <text x="684" y="578" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">事实、责任、口径都要回原文确认。</text>
+  </g>
+
+  <rect x="0" y="688" width="1280" height="32" fill="#F4F1EB"/>
+  <text x="64" y="710" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="14" fill="#6B7280">不要求记术语，只要求会用业务话翻译。</text>
+  <text x="1216" y="710" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="14" fill="#6B7280" text-anchor="end">P04 / 10</text>
+</svg>

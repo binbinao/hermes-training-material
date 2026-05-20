@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="6" fill="#C9A227"/>
+  <rect x="0" y="6" width="64" height="714" fill="#1E3A5F"/>
+
+  <text x="120" y="120" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="16" fill="#6B7280" letter-spacing="4">第 1 期 · 收官</text>
+
+  <text x="120" y="220" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="48" font-weight="700" fill="#1E3A5F">先会定义任务，</text>
+  <text x="120" y="284" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="48" font-weight="700" fill="#1E3A5F">再让 Hermes 帮你做事。</text>
+  <rect x="120" y="306" width="120" height="6" fill="#C9A227"/>
+
+  <!-- Three takeaways -->
+  <g id="take-remember">
+    <rect x="120" y="360" width="340" height="170" fill="#F4F1EB"/>
+    <rect x="120" y="360" width="340" height="6" fill="#1E3A5F"/>
+    <text x="140" y="404" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="16" fill="#6B7280" letter-spacing="3">REMEMBER</text>
+    <text x="140" y="448" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="22" font-weight="700" fill="#1E3A5F">记住</text>
+    <text x="140" y="488" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">Hermes 是协作助手，</text>
+    <text x="140" y="516" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">不是最终责任人。</text>
+  </g>
+
+  <g id="take-bring">
+    <rect x="480" y="360" width="340" height="170" fill="#F4F1EB"/>
+    <rect x="480" y="360" width="340" height="6" fill="#C9A227"/>
+    <text x="500" y="404" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="16" fill="#6B7280" letter-spacing="3">BRING</text>
+    <text x="500" y="448" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="22" font-weight="700" fill="#1E3A5F">带走</text>
+    <text x="500" y="488" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">基础任务提示模板</text>
+    <text x="500" y="516" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">（5 要素卡）。</text>
+  </g>
+
+  <g id="take-next">
+    <rect x="840" y="360" width="340" height="170" fill="#F4F1EB"/>
+    <rect x="840" y="360" width="340" height="6" fill="#3D5A80"/>
+    <text x="860" y="404" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="16" fill="#6B7280" letter-spacing="3">NEXT</text>
+    <text x="860" y="448" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="22" font-weight="700" fill="#1E3A5F">下一期</text>
+    <text x="860" y="488" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">第 2 期：日常信息处理</text>
+    <text x="860" y="516" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">把杂乱信息变成可行动结果。</text>
+  </g>
+
+  <!-- icon: chunk-filled/arrow-right -->
+  <g transform="translate(120.0, 600.0) scale(3.0)" fill="#C9A227">
+    <path d="M8 6L8 2L10 2L16 8L10 14L8 14L8 10L-1.74845e-07 10L-3.01991e-07 6L8 6Z"/>
+  </g>
+  <text x="184" y="634" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="22" fill="#4A5568">看见 → 听懂 → 会用 → 会沉淀</text>
+
+  <rect x="0" y="688" width="1280" height="32" fill="#F4F1EB"/>
+  <text x="120" y="710" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="14" fill="#6B7280">AI 生成，人来判断 · 结果可追溯，风险需复核</text>
+  <text x="1216" y="710" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="14" fill="#6B7280" text-anchor="end">P10 / 10</text>
+</svg>

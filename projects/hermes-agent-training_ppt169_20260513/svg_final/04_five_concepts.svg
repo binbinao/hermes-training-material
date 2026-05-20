@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="6" fill="#C9A227"/>
+
+  <text x="64" y="80" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="16" fill="#6B7280" letter-spacing="4">第 1 期 · 认识 Hermes Agent · P04</text>
+  <text x="64" y="128" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="38" font-weight="700" fill="#1E3A5F">5 个基础概念先听懂</text>
+  <text x="64" y="170" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="22" fill="#4A5568">后续每一期都会反复用到。</text>
+  <line x1="64" y1="196" x2="160" y2="196" stroke="#C9A227" stroke-width="4"/>
+
+  <!-- Row 1 -->
+  <g id="c-agent">
+    <rect x="64" y="240" width="376" height="180" fill="#F4F1EB"/>
+    <!-- icon: chunk-filled/robot -->
+  <g transform="translate(84.0, 260.0) scale(2.5)" fill="#1E3A5F">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M9 0V2H13L16 8.5L13 15H3L0 8.5L3 2H7V0H9ZM4.59794 11.7384L8 12.2618L11.4021 11.7384L11.0979 9.76163L8 10.2382L4.90206 9.76163L4.59794 11.7384ZM7 6.75C7 7.44036 6.44036 8 5.75 8C5.05964 8 4.5 7.44036 4.5 6.75C4.5 6.05964 5.05964 5.5 5.75 5.5C6.44036 5.5 7 6.05964 7 6.75ZM10.25 8C10.9404 8 11.5 7.44036 11.5 6.75C11.5 6.05964 10.9404 5.5 10.25 5.5C9.55964 5.5 9 6.05964 9 6.75C9 7.44036 9.55964 8 10.25 8Z"/>
+  </g>
+    <text x="140" y="290" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="28" font-weight="700" fill="#1E3A5F">Agent</text>
+    <text x="84" y="340" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">围绕任务行动的 AI 助手，</text>
+    <text x="84" y="370" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">理解你 → 拆任务 → 给结果。</text>
+  </g>
+  <g id="c-chat">
+    <rect x="464" y="240" width="376" height="180" fill="#F4F1EB"/>
+    <!-- icon: chunk-filled/sparkles -->
+  <g transform="translate(484.0, 260.0) scale(2.5)" fill="#1E3A5F">
+    <path d="M8 3L10.5 2.5L11 0H12L12.5 2.5L15 3V4L12.5 4.5L12 7H11L10.5 4.5L8 4V3Z"/>
+    <path d="M0 11V10L4 9L5 5H6L7 9L11 10V11L7 12L6 16H5L4 12L0 11Z"/>
+    <path d="M1 2L2.5 0.5L4 2L2.5 3.5L1 2Z"/>
+    <path d="M15 14L13 12L11 14L13 16L15 14Z"/>
+    <path d="M15 10C15.5523 10 16 9.55229 16 9C16 8.44771 15.5523 8 15 8C14.4477 8 14 8.44771 14 9C14 9.55229 14.4477 10 15 10Z"/>
+  </g>
+    <text x="540" y="290" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="28" font-weight="700" fill="#1E3A5F">Chat</text>
+    <text x="484" y="340" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">人与 Hermes 协作的入口，</text>
+    <text x="484" y="370" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">用自然语言迭代任务。</text>
+  </g>
+  <g id="c-skill">
+    <rect x="864" y="240" width="352" height="180" fill="#F4F1EB"/>
+    <!-- icon: chunk-filled/bookmark -->
+  <g transform="translate(884.0, 260.0) scale(2.5)" fill="#1E3A5F">
+    <path d="M2 0H14V16H12L8 12L4 16H2V0Z"/>
+  </g>
+    <text x="940" y="290" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="28" font-weight="700" fill="#1E3A5F">Skill</text>
+    <text x="884" y="340" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">把高频任务的方法、步骤、</text>
+    <text x="884" y="370" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">输出格式沉淀为能力包。</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g id="c-context">
+    <rect x="64" y="448" width="576" height="180" fill="#F4F1EB"/>
+    <!-- icon: chunk-filled/files -->
+  <g transform="translate(84.0, 468.0) scale(2.5)" fill="#3D5A80">
+    <path d="M11 0H5V12H15V4L11 0Z"/>
+    <path d="M1 4V16H11V14H3V4H1Z"/>
+  </g>
+    <text x="140" y="498" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="28" font-weight="700" fill="#1E3A5F">上下文</text>
+    <text x="84" y="548" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">你提供给 Hermes 的背景、材料、目标和限制。</text>
+    <text x="84" y="578" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">越清楚 → 输出越稳定。</text>
+  </g>
+  <g id="c-verify">
+    <rect x="664" y="448" width="552" height="180" fill="#F4F1EB"/>
+    <!-- icon: chunk-filled/shield-check -->
+  <g transform="translate(684.0, 468.0) scale(2.5)" fill="#DC2626">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8 16L4.35009 13.3929C2.24773 11.8912 1 9.46667 1 6.88306V3L8 0L15 3V6.88306C15 9.46667 13.7523 11.8912 11.6499 13.3929L8 16ZM12.2071 5.70711L10.7929 4.29289L7 8.08579L5.20711 6.29289L3.79289 7.70711L7 10.9142L12.2071 5.70711Z"/>
+  </g>
+    <text x="740" y="498" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="28" font-weight="700" fill="#1E3A5F">校验</text>
+    <text x="684" y="548" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">由用户承担的判断环节，</text>
+    <text x="684" y="578" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" fill="#2D3748">事实、责任、口径都要回原文确认。</text>
+  </g>
+
+  <rect x="0" y="688" width="1280" height="32" fill="#F4F1EB"/>
+  <text x="64" y="710" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="14" fill="#6B7280">不要求记术语，只要求会用业务话翻译。</text>
+  <text x="1216" y="710" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="14" fill="#6B7280" text-anchor="end">P04 / 10</text>
+</svg>

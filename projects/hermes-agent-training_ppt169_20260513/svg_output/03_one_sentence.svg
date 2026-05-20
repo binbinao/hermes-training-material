@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="6" fill="#C9A227"/>
+
+  <text x="64" y="80" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="16" fill="#6B7280" letter-spacing="4">第 1 期 · 认识 Hermes Agent · P03</text>
+
+  <text x="64" y="160" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="28" fill="#4A5568">一句话理解</text>
+  <text x="64" y="220" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="48" font-weight="700" fill="#1E3A5F">Hermes Agent 是协作助手</text>
+  <text x="64" y="270" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="48" font-weight="700" fill="#1E3A5F">不是替你决策的系统</text>
+  <rect x="64" y="294" width="120" height="6" fill="#C9A227"/>
+
+  <text x="64" y="356" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="22" fill="#2D3748">通过对话理解任务 · 结合上下文 · 调用相关能力 · 协助你完成工作。</text>
+
+  <!-- Three pillars -->
+  <g id="pillar-chat">
+    <rect x="64" y="430" width="240" height="160" fill="#F4F1EB"/>
+    <use data-icon="chunk-filled/sparkles" x="84" y="450" width="36" height="36" fill="#1E3A5F"/>
+    <text x="84" y="514" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="22" font-weight="700" fill="#1E3A5F">通过对话理解任务</text>
+    <text x="84" y="552" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="18" fill="#4A5568">说清楚目标、对象、限制</text>
+  </g>
+  <g id="pillar-context">
+    <rect x="324" y="430" width="240" height="160" fill="#F4F1EB"/>
+    <use data-icon="chunk-filled/files" x="344" y="450" width="36" height="36" fill="#1E3A5F"/>
+    <text x="344" y="514" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="22" font-weight="700" fill="#1E3A5F">结合上下文</text>
+    <text x="344" y="552" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="18" fill="#4A5568">提供材料、背景、约束</text>
+  </g>
+  <g id="pillar-execute">
+    <rect x="584" y="430" width="240" height="160" fill="#F4F1EB"/>
+    <use data-icon="chunk-filled/play" x="604" y="450" width="36" height="36" fill="#1E3A5F"/>
+    <text x="604" y="514" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="22" font-weight="700" fill="#1E3A5F">协助你完成工作</text>
+    <text x="604" y="552" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="18" fill="#4A5568">起草、整理、生成、归纳</text>
+  </g>
+
+  <!-- Right schematic -->
+  <g id="schematic" transform="translate(880,160)">
+    <rect x="0" y="0" width="320" height="430" fill="#F4F1EB"/>
+    <rect x="0" y="0" width="320" height="6" fill="#1E3A5F"/>
+    <text x="20" y="48" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="16" fill="#6B7280" letter-spacing="3">协作模型</text>
+    <use data-icon="chunk-filled/users" x="20" y="80" width="36" height="36" fill="#1E3A5F"/>
+    <text x="68" y="106" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="22" font-weight="700" fill="#1E3A5F">人</text>
+    <text x="68" y="138" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="18" fill="#4A5568">定义、判断、负责</text>
+    <line x1="48" y1="168" x2="48" y2="220" stroke="#C9A227" stroke-width="3"/>
+    <polygon points="48,220 40,212 56,212" fill="#C9A227"/>
+    <use data-icon="chunk-filled/robot" x="20" y="240" width="36" height="36" fill="#1E3A5F"/>
+    <text x="68" y="266" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="22" font-weight="700" fill="#1E3A5F">Hermes</text>
+    <text x="68" y="298" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="18" fill="#4A5568">理解、起草、迭代</text>
+    <line x1="48" y1="328" x2="48" y2="380" stroke="#C9A227" stroke-width="3"/>
+    <polygon points="48,380 40,372 56,372" fill="#C9A227"/>
+    <use data-icon="chunk-filled/circle-checkmark" x="20" y="392" width="36" height="36" fill="#059669"/>
+    <text x="68" y="418" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+          font-size="20" font-weight="700" fill="#059669">可用结果</text>
+  </g>
+
+  <rect x="0" y="688" width="1280" height="32" fill="#F4F1EB"/>
+  <text x="64" y="710" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="14" fill="#6B7280">不是聊天玩具，也不是无人监督的执行系统。</text>
+  <text x="1216" y="710" font-family='"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+        font-size="14" fill="#6B7280" text-anchor="end">P03 / 10</text>
+</svg>

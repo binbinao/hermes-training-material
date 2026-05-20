@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes Agent 课程介绍 · 六期成长路径</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Patrick+Hand&family=ZCOOL+KuaiLe&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper-bg: #fdf6e3;
+  --paper-bg-2: #f5ecd2;
+  --ink: #2b2b2b;
+  --ink-light: #555;
+  --accent-red: #e63946;
+  --accent-blue: #4a90c2;
+  --accent-yellow: #ffd166;
+  --accent-green: #5cb85c;
+  --accent-orange: #f4a261;
+  --accent-purple: #9b6dff;
+  --note-yellow: #fff3a0;
+  --note-pink: #ffd1dc;
+  --note-blue: #c8e6f5;
+  --note-green: #d4edda;
+  --shadow: 2px 3px 0 rgba(0,0,0,0.15);
+}
+
+html, body { background: var(--paper-bg); }
+
+.reveal {
+  font-family: 'Patrick Hand', 'ZCOOL KuaiLe', 'PingFang SC', sans-serif;
+  color: var(--ink);
+  font-size: 28px;
+}
+
+.reveal .slides { text-align: left; }
+
+.reveal section {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,209,102,0.12) 0, transparent 35%),
+    radial-gradient(circle at 88% 82%, rgba(74,144,194,0.10) 0, transparent 40%),
+    var(--paper-bg);
+  padding: 50px 60px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* paper grain */
+.reveal section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0, transparent 39px, rgba(74,144,194,0.04) 39px, rgba(74,144,194,0.04) 40px);
+  z-index: 0;
+}
+.reveal section > * { position: relative; z-index: 1; }
+
+h1, h2, h3 {
+  font-family: 'ZCOOL KuaiLe', 'Patrick Hand', 'PingFang SC', sans-serif;
+  color: var(--ink);
+  text-transform: none !important;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+}
+
+.reveal h1 { font-size: 2.4em; line-height: 1.15; }
+.reveal h2 { font-size: 1.8em; line-height: 1.2; }
+.reveal h3 { font-size: 1.3em; }
+
+.reveal p, .reveal li { font-size: 1em; line-height: 1.55; }
+
+.reveal a { color: var(--accent-blue); text-decoration: none; border-bottom: 2px dashed var(--accent-blue); }
+
+/* hand-drawn underline */
+.hd-underline {
+  display: inline-block;
+  position: relative;
+}
+.hd-underline::after {
+  content: '';
+  position: absolute;
+  left: -4px; right: -4px; bottom: -8px;
+  height: 10px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'><path d='M2 6 Q 50 1, 100 5 T 198 4' stroke='%23ffd166' stroke-width='6' fill='none' stroke-linecap='round'/></svg>") no-repeat;
+  background-size: 100% 100%;
+}
+
+.hd-underline.red::after {
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'><path d='M2 6 Q 50 1, 100 5 T 198 4' stroke='%23e63946' stroke-width='5' fill='none' stroke-linecap='round'/></svg>") no-repeat;
+  background-size: 100% 100%;
+}
+
+/* sticky note */
+.note {
+  display: inline-block;
+  padding: 14px 18px;
+  background: var(--note-yellow);
+  box-shadow: var(--shadow);
+  transform: rotate(-2deg);
+  font-family: 'Caveat', 'ZCOOL XiaoWei', cursive;
+  font-size: 1.1em;
+  line-height: 1.4;
+  color: var(--ink);
+  border-radius: 2px;
+}
+.note.pink { background: var(--note-pink); transform: rotate(1.5deg); }
+.note.blue { background: var(--note-blue); transform: rotate(-1deg); }
+.note.green { background: var(--note-green); transform: rotate(2deg); }
+.note.tilt-r { transform: rotate(2deg); }
+.note.tilt-l { transform: rotate(-2deg); }
+
+/* card */
+.card {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 22px 26px;
+  box-shadow: 4px 4px 0 var(--ink);
+  position: relative;
+}
+.card.dashed { border-style: dashed; }
+.card .tag {
+  position: absolute;
+  top: -14px; left: 16px;
+  padding: 2px 10px;
+  background: var(--accent-yellow);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  font-size: 0.7em;
+  font-family: 'ZCOOL KuaiLe';
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+.grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+
+.center { text-align: center; }
+.muted { color: var(--ink-light); }
+.small { font-size: 0.78em; }
+.big   { font-size: 1.4em; }
+.huge  { font-size: 2em; line-height: 1.1; }
+
+/* page number badge */
+.page-num {
+  position: absolute;
+  bottom: 18px; right: 30px;
+  font-family: 'Caveat', cursive;
+  font-size: 0.9em;
+  color: var(--ink-light);
+  z-index: 2;
+}
+.page-num::before { content: '— '; }
+.page-num::after  { content: ' —'; }
+
+/* arrow / divider */
+.arrow-r {
+  display: inline-block;
+  font-family: 'Caveat', cursive;
+  color: var(--accent-orange);
+  font-size: 1.4em;
+  margin: 0 10px;
+}
+
+/* timeline */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  align-items: start;
+  margin-top: 30px;
+}
+.tl-item {
+  text-align: center;
+  position: relative;
+}
+.tl-circle {
+  width: 70px; height: 70px;
+  margin: 0 auto 10px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8em;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.tl-num {
+  display: inline-block;
+  padding: 2px 10px;
+  background: var(--accent-yellow);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  font-size: 0.7em;
+  margin-bottom: 6px;
+  font-family: 'ZCOOL KuaiLe';
+}
+.tl-label { font-size: 0.85em; line-height: 1.3; }
+
+.tl-line {
+  position: absolute;
+  top: 50px; left: 0; right: 0;
+  height: 4px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 4' preserveAspectRatio='none'><path d='M0 2 Q 25 0, 50 2 T 100 2' stroke='%23f4a261' stroke-width='3' fill='none' stroke-dasharray='6 4'/></svg>") repeat-x;
+  background-size: 100px 4px;
+  z-index: 0;
+}
+.tl-item { z-index: 1; }
+
+/* quad grid for capabilities */
+.quad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 22px;
+  margin-top: 20px;
+}
+.quad-item {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 18px 22px;
+  box-shadow: 4px 4px 0 var(--ink);
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.quad-icon {
+  flex: 0 0 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8em;
+  border: 2px solid var(--ink);
+}
+
+/* big stat */
+.stat-block {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 30px;
+  align-items: center;
+  margin: 30px 0;
+}
+.stat-num {
+  font-family: 'Caveat', cursive;
+  font-size: 6em;
+  color: var(--accent-red);
+  line-height: 0.9;
+  text-shadow: 3px 3px 0 var(--ink);
+}
+
+/* boundary cards (red warning) */
+.bnd {
+  background: #fff5f5;
+  border: 2px solid var(--accent-red);
+  border-radius: 14px;
+  padding: 18px 22px;
+  box-shadow: 4px 4px 0 var(--accent-red);
+  position: relative;
+}
+.bnd .bnd-x {
+  position: absolute;
+  top: -16px; left: -16px;
+  width: 36px; height: 36px;
+  background: var(--accent-red);
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2em;
+  border: 2px solid var(--ink);
+}
+
+/* gift box for outcomes */
+.gift {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 4px 4px 0 var(--ink);
+  text-align: center;
+  position: relative;
+}
+.gift::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  width: 6px; height: 100%;
+  background: var(--accent-red);
+  transform: translateX(-50%);
+  z-index: 0;
+}
+.gift::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: var(--accent-red);
+}
+.gift > * { position: relative; z-index: 1; }
+.gift .gift-icon {
+  font-size: 3em;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* QR placeholder */
+.qr-ph {
+  width: 160px; height: 160px;
+  background:
+    repeating-linear-gradient(45deg, var(--ink) 0 6px, transparent 6px 14px),
+    #fff;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Caveat', cursive;
+  color: var(--ink-light);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* cover */
+.cover-wrap {
+  height: 100%;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative;
+}
+.cover-mascot {
+  position: absolute;
+  right: -20px; top: 50%;
+  transform: translateY(-50%);
+  width: 280px; height: 280px;
+}
+
+/* doodle ribbon */
+.ribbon {
+  display: inline-block;
+  padding: 4px 16px;
+  background: var(--accent-blue);
+  color: #fff;
+  font-family: 'ZCOOL KuaiLe';
+  font-size: 0.85em;
+  border-radius: 4px;
+  transform: rotate(-2deg);
+  box-shadow: 2px 2px 0 var(--ink);
+  border: 2px solid var(--ink);
+}
+
+/* pie chart for time */
+.pie-wrap {
+  display: flex; align-items: center; gap: 40px;
+}
+.pie {
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--accent-red) 0 25%,
+    var(--accent-yellow) 25% 50%,
+    var(--accent-blue) 50% 70%,
+    var(--accent-green) 70% 100%
+  );
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  position: relative;
+}
+.pie::after {
+  content: '8h';
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  margin: auto;
+  border: 3px solid var(--ink);
+  font-family: 'ZCOOL KuaiLe';
+  font-size: 1.5em;
+}
+.pie-legend { font-size: 0.92em; }
+.pie-legend li {
+  list-style: none;
+  margin: 8px 0;
+  display: flex; align-items: center; gap: 10px;
+}
+.pie-legend .dot {
+  width: 18px; height: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+
+/* mascot SVG */
+.mascot-inline { vertical-align: middle; }
+
+/* CTA button */
+.cta {
+  display: inline-block;
+  padding: 14px 28px;
+  background: var(--accent-red);
+  color: #fff;
+  font-family: 'ZCOOL KuaiLe';
+  font-size: 1.2em;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--ink);
+  transform: rotate(-1deg);
+}
+
+/* footer chip */
+.foot-chip {
+  position: absolute;
+  bottom: 18px; left: 30px;
+  font-family: 'Caveat', cursive;
+  color: var(--ink-light);
+  font-size: 0.85em;
+  z-index: 2;
+}
+
+ul.tick { list-style: none; padding: 0; }
+ul.tick li { padding: 6px 0 6px 32px; position: relative; }
+ul.tick li::before {
+  content: '✓';
+  position: absolute; left: 0;
+  color: var(--accent-green);
+  font-weight: 700;
+}
+
+ul.cross { list-style: none; padding: 0; }
+ul.cross li { padding: 6px 0 6px 32px; position: relative; }
+ul.cross li::before {
+  content: '✗';
+  position: absolute; left: 0;
+  color: var(--accent-red);
+  font-weight: 700;
+}
+
+.divider-doodle {
+  height: 14px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'><path d='M2 8 Q 30 2, 60 8 T 120 8 T 198 8' stroke='%234a90c2' stroke-width='2' fill='none'/></svg>") repeat-x;
+  margin: 16px 0;
+}
+
+</style>
+</head>
+<body>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ===== 01 封面 ===== -->
+<section data-background-color="#fdf6e3">
+  <div class="cover-wrap">
+    <div style="margin-bottom: 20px;">
+      <span class="ribbon">腾讯内部 · 全员可报名</span>
+    </div>
+    <h1 style="margin-bottom: 14px;">
+      <span class="hd-underline">Hermes Agent</span><br>
+      六期成长路径
+    </h1>
+    <p class="big" style="color: var(--ink-light); margin-bottom: 30px;">
+      从一次性问答 <span class="arrow-r">→</span> 到可复用的 AI 工作流
+    </p>
+    <div style="display: flex; gap: 30px; align-items: center; margin-top: 30px;">
+      <div class="note tilt-l" style="font-size: 1.05em;">
+        不写一行代码<br>也能用上 AI
+      </div>
+      <div class="note pink" style="font-size: 1.05em;">
+        每周 1 次 · 共 6 期<br>每期 60 分钟
+      </div>
+      <div class="note blue" style="font-size: 1.05em;">
+        课后留下<br>属于你的 Skill
+      </div>
+    </div>
+
+    <!-- mascot -->
+    <svg class="cover-mascot" viewBox="0 0 200 200">
+      <!-- body -->
+      <ellipse cx="100" cy="120" rx="62" ry="58" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <!-- antenna -->
+      <line x1="100" y1="62" x2="100" y2="40" stroke="#2b2b2b" stroke-width="3"/>
+      <circle cx="100" cy="36" r="6" fill="#e63946" stroke="#2b2b2b" stroke-width="2"/>
+      <!-- screen -->
+      <rect x="62" y="92" width="76" height="50" rx="8" fill="#c8e6f5" stroke="#2b2b2b" stroke-width="3"/>
+      <!-- eyes -->
+      <circle cx="84" cy="115" r="5" fill="#2b2b2b"/>
+      <circle cx="116" cy="115" r="5" fill="#2b2b2b"/>
+      <!-- smile -->
+      <path d="M 82 130 Q 100 142, 118 130" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- arms -->
+      <path d="M 38 130 Q 22 110, 30 90" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M 162 130 Q 178 140, 180 158" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- waving hand -->
+      <circle cx="28" cy="86" r="9" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <!-- tag -->
+      <rect x="76" y="160" width="48" height="18" rx="4" fill="#ffd166" stroke="#2b2b2b" stroke-width="2"/>
+      <text x="100" y="174" text-anchor="middle" font-family="Patrick Hand" font-size="13" fill="#2b2b2b">Hi</text>
+    </svg>
+  </div>
+  <div class="page-num">01</div>
+</section>
+
+<!-- ===== 02 痛点 ===== -->
+<section>
+  <h2><span class="hd-underline red">每天 8 小时</span>，多少花在"复制粘贴"上？</h2>
+  <div class="divider-doodle"></div>
+
+  <div class="pie-wrap" style="margin-top: 30px;">
+    <div class="pie"></div>
+    <div style="flex: 1;">
+      <ul class="pie-legend">
+        <li><span class="dot" style="background: var(--accent-red);"></span> <b>2h</b> &nbsp;整理资料、写周报、做纪要</li>
+        <li><span class="dot" style="background: var(--accent-yellow);"></span> <b>2h</b> &nbsp;改文档、抠表格、回邮件</li>
+        <li><span class="dot" style="background: var(--accent-blue);"></span> <b>1.6h</b> &nbsp;开会、对齐、找人</li>
+        <li><span class="dot" style="background: var(--accent-green);"></span> <b>2.4h</b> &nbsp;真正的<i>思考</i>和<i>创造</i></li>
+      </ul>
+      <div class="note pink" style="margin-top: 20px; font-size: 1em;">
+        "周报模板我都背下来了 😩"
+      </div>
+    </div>
+  </div>
+
+  <p class="muted" style="margin-top: 30px; font-size: 0.9em;">
+    AI 不是替你思考，是把前 5.6h 还给你。
+  </p>
+  <div class="page-num">02</div>
+</section>
+
+<!-- ===== 03 Hermes是谁 ===== -->
+<section>
+  <h2>Hermes 不是又一个聊天机器人</h2>
+  <div class="divider-doodle"></div>
+  <p class="big">它是<span class="hd-underline">坐在你桌上的副驾</span>。</p>
+
+  <div class="grid-3" style="margin-top: 36px;">
+    <div class="card">
+      <div class="tag">是什么</div>
+      <p class="big" style="margin-top: 4px;">🤖 一个懂你的工作助理</p>
+      <p class="muted small">不是百度，不是 ChatGPT，是腾讯内部、能连你工作系统的那一个。</p>
+    </div>
+    <div class="card">
+      <div class="tag">怎么用</div>
+      <p class="big" style="margin-top: 4px;">💬 像跟同事说话一样</p>
+      <p class="muted small">中文自然语言，不学命令、不背指令、不写代码。</p>
+    </div>
+    <div class="card">
+      <div class="tag">能给你</div>
+      <p class="big" style="margin-top: 4px;">🎁 可以重复用的能力</p>
+      <p class="muted small">把"这次帮我做"变成"以后都这样做"。</p>
+    </div>
+  </div>
+
+  <div class="note blue" style="margin-top: 36px;">
+    把它当一个<b>新来的实习生</b>：聪明、肯干、需要你交代清楚。
+  </div>
+  <div class="page-num">03</div>
+</section>
+
+<!-- ===== 04 它能干什么 ===== -->
+<section>
+  <h2>它<span class="hd-underline">能</span>干什么？四类典型场景</h2>
+  <div class="divider-doodle"></div>
+
+  <div class="quad">
+    <div class="quad-item">
+      <div class="quad-icon" style="background: var(--note-yellow);">📥</div>
+      <div>
+        <h3 style="margin: 0 0 6px;">信息整理</h3>
+        <p class="small muted" style="margin: 0;">长文档摘要 · 会议纪要 · 知识库问答 · 资料归档</p>
+        <p class="small" style="margin: 6px 0 0; color: var(--accent-blue);">例：把 30 页 PRD 提炼成 1 页要点</p>
+      </div>
+    </div>
+    <div class="quad-item">
+      <div class="quad-icon" style="background: var(--note-pink);">✍️</div>
+      <div>
+        <h3 style="margin: 0 0 6px;">文档生产</h3>
+        <p class="small muted" style="margin: 0;">周报 · 方案大纲 · 客服话术 · 公众号草稿</p>
+        <p class="small" style="margin: 6px 0 0; color: var(--accent-blue);">例：把要点扔进去，1 分钟出周报初稿</p>
+      </div>
+    </div>
+    <div class="quad-item">
+      <div class="quad-icon" style="background: var(--note-blue);">📊</div>
+      <div>
+        <h3 style="margin: 0 0 6px;">数据分析</h3>
+        <p class="small muted" style="margin: 0;">轻量取数 · 表格清洗 · 趋势解读 · 看板生成</p>
+        <p class="small" style="margin: 6px 0 0; color: var(--accent-blue);">例：丢个 Excel 进去问"这周哪个产品涨了"</p>
+      </div>
+    </div>
+    <div class="quad-item">
+      <div class="quad-icon" style="background: var(--note-green);">⚙️</div>
+      <div>
+        <h3 style="margin: 0 0 6px;">流程自动化</h3>
+        <p class="small muted" style="margin: 0;">流程拆解 · 个人 SOP · 自动提醒 · 任务编排</p>
+        <p class="small" style="margin: 6px 0 0; color: var(--accent-blue);">例：每周一早 9 点自动生成上周复盘</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-num">04</div>
+</section>
+
+<!-- ===== 05 它不能干什么 ===== -->
+<section>
+  <h2>它<span class="hd-underline red">不</span>能干什么？三条边界要记住</h2>
+  <div class="divider-doodle"></div>
+
+  <div class="grid-3" style="margin-top: 30px;">
+    <div class="bnd">
+      <div class="bnd-x">!</div>
+      <h3 style="margin: 0 0 8px;">不替你做判断</h3>
+      <p class="small muted" style="margin: 0;">它给的是<b>初稿和选项</b>，<br>拍板的是你。<br>越重要，越要人审。</p>
+    </div>
+    <div class="bnd">
+      <div class="bnd-x">!</div>
+      <h3 style="margin: 0 0 8px;">不保证 100% 准确</h3>
+      <p class="small muted" style="margin: 0;">它会偶尔<b>一本正经地胡说</b>。<br>关键数字、人名、日期，<br>必须回原文核对。</p>
+    </div>
+    <div class="bnd">
+      <div class="bnd-x">!</div>
+      <h3 style="margin: 0 0 8px;">不碰敏感数据</h3>
+      <p class="small muted" style="margin: 0;">客户信息、薪酬、未公开战略<br>不要直接喂进去。<br>遵守公司数据红线。</p>
+    </div>
+  </div>
+
+  <div class="note tilt-r" style="margin-top: 36px; background: var(--note-yellow);">
+    一句话：<b>能用、敢用，但不能甩锅给它。</b>
+  </div>
+  <div class="page-num">05</div>
+</section>
+
+<!-- ===== 06 六期路径总览 ===== -->
+<section>
+  <h2>六期路径：<span class="hd-underline">从认识工具到沉淀 Skill</span></h2>
+  <div class="divider-doodle"></div>
+
+  <div class="timeline">
+    <div class="tl-line"></div>
+    <div class="tl-item">
+      <div class="tl-circle">👋</div>
+      <div class="tl-num">第 1 期</div>
+      <div class="tl-label">认识 Hermes</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-circle">📥</div>
+      <div class="tl-num">第 2 期</div>
+      <div class="tl-label">日常信息处理</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-circle">✍️</div>
+      <div class="tl-num">第 3 期</div>
+      <div class="tl-label">文档与内容</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-circle">📊</div>
+      <div class="tl-num">第 4 期</div>
+      <div class="tl-label">数据与流程</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-circle">🛠️</div>
+      <div class="tl-num">第 5 期</div>
+      <div class="tl-label">定义你的 Skill</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-circle">🏆</div>
+      <div class="tl-num">第 6 期</div>
+      <div class="tl-label">综合实战</div>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; margin-top: 50px; gap: 20px;">
+    <div class="note tilt-l" style="background: var(--note-blue);">
+      <b>入门</b>（1-2 期）<br>看见 → 用得上
+    </div>
+    <div class="note" style="background: var(--note-yellow);">
+      <b>进阶</b>（3-4 期）<br>用得熟 → 用得好
+    </div>
+    <div class="note tilt-r" style="background: var(--note-pink);">
+      <b>沉淀</b>（5-6 期）<br>能复用 → 能交付
+    </div>
+  </div>
+  <div class="page-num">06</div>
+</section>
+
+<!-- ===== 07 第1-2期 ===== -->
+<section>
+  <h2>入门期 · 第 <span class="hd-underline">1-2</span> 期</h2>
+  <div class="divider-doodle"></div>
+
+  <div class="grid-2" style="margin-top: 24px;">
+    <div class="card">
+      <div class="tag" style="background: var(--note-blue);">第 1 期</div>
+      <h3 style="margin: 8px 0;">认识 Hermes Agent</h3>
+      <p class="muted small" style="margin: 0 0 12px;">听懂它是什么、能做什么、不能做什么。</p>
+      <ul class="tick small">
+        <li>5 个核心概念，一次讲透</li>
+        <li>第一个 Demo：把"乱糟糟"变"可执行"</li>
+        <li>"能用 vs 必须复核"决策表</li>
+      </ul>
+      <p class="small" style="margin-top: 10px; color: var(--accent-blue);">
+        💼 适合：完全没用过 AI 的同事
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="tag" style="background: var(--note-yellow);">第 2 期</div>
+      <h3 style="margin: 8px 0;">日常信息处理</h3>
+      <p class="muted small" style="margin: 0 0 12px;">从今天起，不再被资料淹没。</p>
+      <ul class="tick small">
+        <li>30 页文档 → 1 页摘要</li>
+        <li>会议录音 → 决策清单</li>
+        <li>知识库问答：直接问，不再翻</li>
+      </ul>
+      <p class="small" style="margin-top: 10px; color: var(--accent-blue);">
+        💼 适合：HR / 行政 / PM / 运营
+      </p>
+    </div>
+  </div>
+  <div class="page-num">07</div>
+</section>
+
+<!-- ===== 08 第3-4期 ===== -->
+<section>
+  <h2>进阶期 · 第 <span class="hd-underline">3-4</span> 期</h2>
+  <div class="divider-doodle"></div>
+
+  <div class="grid-2" style="margin-top: 24px;">
+    <div class="card">
+      <div class="tag" style="background: var(--note-pink);">第 3 期</div>
+      <h3 style="margin: 8px 0;">文档与内容生产</h3>
+      <p class="muted small" style="margin: 0 0 12px;">把"写不出"变成"改一改"。</p>
+      <ul class="tick small">
+        <li>方案大纲：从一句话到一份PRD</li>
+        <li>客服/运营话术批量生成</li>
+        <li>公众号草稿、产品文案、需求梳理</li>
+      </ul>
+      <p class="small" style="margin-top: 10px; color: var(--accent-blue);">
+        💼 适合：内容运营 / 客服 / 售前
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="tag" style="background: var(--note-green);">第 4 期</div>
+      <h3 style="margin: 8px 0;">数据分析 & 流程自动化</h3>
+      <p class="muted small" style="margin: 0 0 12px;">不会 SQL，也能问数据。</p>
+      <ul class="tick small">
+        <li>Excel/CSV 自然语言提问</li>
+        <li>把日常流程拆成可重复步骤</li>
+        <li>个人效率助手：日程、提醒、复盘</li>
+      </ul>
+      <p class="small" style="margin-top: 10px; color: var(--accent-blue);">
+        💼 适合：业务分析 / 项目经理 / 团队 leader
+      </p>
+    </div>
+  </div>
+  <div class="page-num">08</div>
+</section>
+
+<!-- ===== 09 第5-6期 ===== -->
+<section>
+  <h2>沉淀期 · 第 <span class="hd-underline">5-6</span> 期</h2>
+  <div class="divider-doodle"></div>
+
+  <div class="grid-2" style="margin-top: 24px;">
+    <div class="card">
+      <div class="tag" style="background: var(--note-blue);">第 5 期</div>
+      <h3 style="margin: 8px 0;">通过 Chat 定义你的 Skill</h3>
+      <p class="muted small" style="margin: 0 0 12px;">把这次的方法，变成下次的能力。</p>
+      <ul class="tick small">
+        <li>什么样的任务值得做成 Skill</li>
+        <li>用对话方式"教"它一个新技能</li>
+        <li>Skill 调试、版本与共享</li>
+      </ul>
+      <p class="small" style="margin-top: 10px; color: var(--accent-blue);">
+        💼 适合：所有想"省力"的同事
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="tag" style="background: var(--note-yellow);">第 6 期</div>
+      <h3 style="margin: 8px 0;">综合实战 & 最佳实践</h3>
+      <p class="muted small" style="margin: 0 0 12px;">交一份属于你团队的"AI 使用方案"。</p>
+      <ul class="tick small">
+        <li>选题：找你团队最痛的那个流程</li>
+        <li>组合 1-3 个 Skill 做闭环</li>
+        <li>毕业作品评审 + 同行点评</li>
+      </ul>
+      <p class="small" style="margin-top: 10px; color: var(--accent-blue);">
+        💼 适合：想给团队带回成果的同事
+      </p>
+    </div>
+  </div>
+
+  <div class="note pink tilt-r" style="margin-top: 26px;">
+    📌 第 5-6 期产出可作为团队 KPI / 述职材料的素材。
+  </div>
+  <div class="page-num">09</div>
+</section>
+
+<!-- ===== 10 学完拿到什么 ===== -->
+<section>
+  <h2>学完，你会带走<span class="hd-underline">三样东西</span></h2>
+  <div class="divider-doodle"></div>
+
+  <div class="grid-3" style="margin-top: 30px;">
+    <div class="gift">
+      <span class="gift-icon">🎁</span>
+      <h3 style="margin: 6px 0;">一份 Skill 工具包</h3>
+      <p class="small muted" style="margin: 0;">3-5 个属于你岗位的可复用 Skill，<br>明天就能用。</p>
+    </div>
+    <div class="gift">
+      <span class="gift-icon">📋</span>
+      <h3 style="margin: 6px 0;">一份个人方案</h3>
+      <p class="small muted" style="margin: 0;">"我/我团队怎么用 AI"<br>的可落地实施图。</p>
+    </div>
+    <div class="gift">
+      <span class="gift-icon">👥</span>
+      <h3 style="margin: 6px 0;">一群同行</h3>
+      <p class="small muted" style="margin: 0;">课程社群常驻，<br>遇到坑互相救场。</p>
+    </div>
+  </div>
+
+  <div class="stat-block" style="margin-top: 40px;">
+    <div class="stat-num">6h</div>
+    <div>
+      <p class="big" style="margin: 0;">总投入 <b>6 小时</b>，换回每周省下的 <b>5+ 小时</b>。</p>
+      <p class="muted small" style="margin: 4px 0 0;">投资回报比，自己算。</p>
+    </div>
+  </div>
+  <div class="page-num">10</div>
+</section>
+
+<!-- ===== 11 课程信息 ===== -->
+<section>
+  <h2>课程信息 · <span class="hd-underline">报名方式</span></h2>
+  <div class="divider-doodle"></div>
+
+  <div class="grid-2" style="margin-top: 26px; align-items: start;">
+    <div>
+      <div class="card" style="margin-bottom: 22px;">
+        <div class="tag">⏰ 时间</div>
+        <p style="margin: 6px 0;"><b>每周三 19:00 - 20:00</b></p>
+        <p class="muted small" style="margin: 0;">共 6 期 · 60 分钟/期 · 当晚有回放</p>
+      </div>
+      <div class="card" style="margin-bottom: 22px;">
+        <div class="tag">📍 形式</div>
+        <p style="margin: 6px 0;"><b>线上腾讯会议 + 课后社群答疑</b></p>
+        <p class="muted small" style="margin: 0;">每期含 1 个动手演练 + 1 份课后小作业</p>
+      </div>
+      <div class="card">
+        <div class="tag">🎯 适合</div>
+        <p style="margin: 6px 0;"><b>不写代码、想用 AI 的同事</b></p>
+        <p class="muted small" style="margin: 0;">运营 / 行政 / HR / PM / 客服 / 售前 / 业务分析…</p>
+      </div>
+    </div>
+
+    <div style="text-align: center;">
+      <p class="big" style="margin-bottom: 16px;">扫码 <span class="arrow-r">→</span> 进入报名</p>
+      <div class="qr-ph" style="margin: 0 auto;">QR 占位</div>
+      <p class="muted small" style="margin-top: 16px;">
+        或在企业微信搜索<br>
+        <b>「Hermes Agent 培训营」</b>
+      </p>
+      <div class="note green" style="margin-top: 20px;">
+        前 50 名报名<br>送 Skill 模板大礼包 🎁
+      </div>
+    </div>
+  </div>
+  <div class="page-num">11</div>
+</section>
+
+<!-- ===== 12 结尾 ===== -->
+<section data-background-color="#fdf6e3">
+  <div style="text-align: center; padding-top: 40px;">
+    <p class="huge" style="margin-bottom: 20px;">
+      <span class="hd-underline">AI 生成</span> ·
+      <span class="hd-underline">人来判断</span><br>
+      <span class="hd-underline">结果可追溯</span> ·
+      <span class="hd-underline red">风险需复核</span>
+    </p>
+
+    <p class="muted" style="margin: 30px 0 50px; font-size: 1.1em;">
+      工具不会替代你，<br>
+      <b>但用工具的人，会替代不用的人。</b>
+    </p>
+
+    <a class="cta" href="#">立即报名 · 第一期等你</a>
+
+    <p class="muted small" style="margin-top: 50px;">
+      Hermes Agent 培训营 · 腾讯内部 · 2026
+    </p>
+  </div>
+  <div class="page-num">12</div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+Reveal.initialize({
+  width: 1280,
+  height: 720,
+  margin: 0.04,
+  hash: true,
+  controls: true,
+  progress: true,
+  slideNumber: false,
+  transition: 'slide',
+  backgroundTransition: 'fade'
+});
+</script>
+</body>
+</html>
