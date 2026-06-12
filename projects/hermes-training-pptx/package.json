@@ -5,6 +5,7 @@
   "description": "Hermes Agent 培训四期授课 PPT — pptxgenjs 渲染管线",
   "scripts": {
     "build:session-01": "node pptxgen/build-session-01.js output/session-01.pptx",
+    "build:session-02": "node pptxgen/build-session-02.js output/session-02.pptx",
     "build:sample": "node pptxgen/sample.js output/session-01-sample.pptx"
   },
   "dependencies": {
