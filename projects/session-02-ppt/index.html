@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes Agent · 第 2 期 · 日常信息处理</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Patrick+Hand&family=ZCOOL+KuaiLe&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper-bg: #fdf6e3;
+  --paper-bg-2: #f5ecd2;
+  --ink: #2b2b2b;
+  --ink-light: #555;
+  --accent-red: #e63946;
+  --accent-blue: #4a90c2;
+  --accent-yellow: #ffd166;
+  --accent-green: #5cb85c;
+  --accent-orange: #f4a261;
+  --accent-purple: #9b6dff;
+  --note-yellow: #fff3a0;
+  --note-pink: #ffd1dc;
+  --note-blue: #c8e6f5;
+  --note-green: #d4edda;
+  --shadow: 2px 3px 0 rgba(0,0,0,0.15);
+}
+html, body { background: var(--paper-bg); }
+.reveal { font-family: 'Patrick Hand', 'ZCOOL KuaiLe', 'PingFang SC', sans-serif; color: var(--ink); font-size: 26px; }
+.reveal .slides { text-align: left; }
+.reveal section {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,209,102,0.12) 0, transparent 35%),
+    radial-gradient(circle at 88% 82%, rgba(74,144,194,0.10) 0, transparent 40%),
+    var(--paper-bg);
+  padding: 44px 56px; height: 100%; box-sizing: border-box;
+}
+.reveal section::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: repeating-linear-gradient(0deg, transparent 0, transparent 39px, rgba(74,144,194,0.04) 39px, rgba(74,144,194,0.04) 40px);
+  z-index: 0;
+}
+.reveal section > * { position: relative; z-index: 1; }
+h1, h2, h3 { font-family: 'ZCOOL KuaiLe', 'Patrick Hand', 'PingFang SC', sans-serif; color: var(--ink); text-transform: none !important; letter-spacing: 0.02em; font-weight: 400; }
+.reveal h1 { font-size: 2.2em; line-height: 1.15; }
+.reveal h2 { font-size: 1.65em; line-height: 1.2; margin-bottom: 8px; }
+.reveal h3 { font-size: 1.2em; }
+.reveal p, .reveal li { font-size: 1em; line-height: 1.55; }
+
+.hd-underline { display: inline-block; position: relative; }
+.hd-underline::after {
+  content: ''; position: absolute; left: -4px; right: -4px; bottom: -8px; height: 10px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'><path d='M2 6 Q 50 1, 100 5 T 198 4' stroke='%23ffd166' stroke-width='6' fill='none' stroke-linecap='round'/></svg>") no-repeat;
+  background-size: 100% 100%;
+}
+.hd-underline.red::after {
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'><path d='M2 6 Q 50 1, 100 5 T 198 4' stroke='%23e63946' stroke-width='5' fill='none' stroke-linecap='round'/></svg>") no-repeat;
+  background-size: 100% 100%;
+}
+
+.note { display: inline-block; padding: 12px 16px; background: var(--note-yellow); box-shadow: var(--shadow); transform: rotate(-2deg); font-family: 'Caveat', 'ZCOOL XiaoWei', cursive; font-size: 1.05em; line-height: 1.4; color: var(--ink); border-radius: 2px; }
+.note.pink { background: var(--note-pink); transform: rotate(1.5deg); }
+.note.blue { background: var(--note-blue); transform: rotate(-1deg); }
+.note.green { background: var(--note-green); transform: rotate(2deg); }
+.note.tilt-r { transform: rotate(2deg); }
+.note.tilt-l { transform: rotate(-2deg); }
+
+.card { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 18px 22px; box-shadow: 4px 4px 0 var(--ink); position: relative; }
+.card .tag { position: absolute; top: -14px; left: 16px; padding: 2px 10px; background: var(--accent-yellow); border: 2px solid var(--ink); border-radius: 8px; font-size: 0.7em; font-family: 'ZCOOL KuaiLe'; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+.grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
+
+.center { text-align: center; }
+.muted { color: var(--ink-light); }
+.small { font-size: 0.78em; }
+.big { font-size: 1.3em; }
+.huge { font-size: 1.9em; line-height: 1.1; }
+
+.page-num { position: absolute; bottom: 14px; right: 26px; font-family: 'Caveat', cursive; font-size: 0.85em; color: var(--ink-light); z-index: 2; }
+.page-num::before { content: '— '; }
+.page-num::after  { content: ' —'; }
+.foot-chip { position: absolute; bottom: 14px; left: 26px; font-family: 'Caveat', cursive; color: var(--ink-light); font-size: 0.8em; z-index: 2; }
+
+.arrow-r { display: inline-block; font-family: 'Caveat', cursive; color: var(--accent-orange); font-size: 1.4em; margin: 0 8px; }
+.divider-doodle { height: 14px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'><path d='M2 8 Q 30 2, 60 8 T 120 8 T 198 8' stroke='%234a90c2' stroke-width='2' fill='none'/></svg>") repeat-x; margin: 12px 0; }
+
+ul.tick { list-style: none; padding: 0; }
+ul.tick li { padding: 5px 0 5px 28px; position: relative; font-size: 0.92em; }
+ul.tick li::before { content: '✓'; position: absolute; left: 0; color: var(--accent-green); font-weight: 700; }
+ul.cross { list-style: none; padding: 0; }
+ul.cross li { padding: 5px 0 5px 28px; position: relative; font-size: 0.92em; }
+ul.cross li::before { content: '✗'; position: absolute; left: 0; color: var(--accent-red); font-weight: 700; }
+
+.ribbon { display: inline-block; padding: 4px 14px; background: var(--accent-blue); color: #fff; font-family: 'ZCOOL KuaiLe'; font-size: 0.8em; border-radius: 4px; transform: rotate(-2deg); box-shadow: 2px 2px 0 var(--ink); border: 2px solid var(--ink); }
+.ribbon.red { background: var(--accent-red); }
+.ribbon.green { background: var(--accent-green); }
+
+.cta { display: inline-block; padding: 12px 24px; background: var(--accent-red); color: #fff; font-family: 'ZCOOL KuaiLe'; font-size: 1.1em; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); transform: rotate(-1deg); }
+
+.timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-items: start; margin-top: 24px; position: relative; }
+.tl-item { text-align: center; position: relative; z-index: 1; }
+.tl-circle { width: 64px; height: 64px; margin: 0 auto 8px; background: #fff; border: 3px solid var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6em; box-shadow: 3px 3px 0 var(--ink); }
+.tl-num { display: inline-block; padding: 2px 10px; background: var(--accent-yellow); border: 2px solid var(--ink); border-radius: 12px; font-size: 0.65em; margin-bottom: 4px; font-family: 'ZCOOL KuaiLe'; }
+.tl-label { font-size: 0.78em; line-height: 1.3; }
+.tl-line { position: absolute; top: 46px; left: 0; right: 0; height: 4px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 4' preserveAspectRatio='none'><path d='M0 2 Q 25 0, 50 2 T 100 2' stroke='%23f4a261' stroke-width='3' fill='none' stroke-dasharray='6 4'/></svg>") repeat-x; background-size: 100px 4px; z-index: 0; }
+
+.task-card { background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; padding: 16px 18px; box-shadow: 4px 4px 0 var(--ink); position: relative; }
+.task-card .t-num { position: absolute; top: -14px; left: -14px; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-red); color: #fff; border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; font-family: 'ZCOOL KuaiLe'; font-size: 0.85em; }
+.task-card .t-icon { font-size: 1.6em; margin: 4px 0 2px; }
+.task-card .t-title { font-family: 'ZCOOL KuaiLe'; font-size: 1.05em; margin: 0 0 4px; }
+.task-card .t-sub { font-size: 0.72em; color: var(--ink-light); line-height: 1.4; }
+.task-card .t-bound { font-size: 0.7em; color: var(--accent-red); margin-top: 6px; line-height: 1.3; padding-top: 6px; border-top: 1px dashed var(--ink); }
+
+.code-paper { background: #fffbed; border: 1.5px dashed var(--ink); border-radius: 10px; padding: 14px 18px; font-family: 'JetBrains Mono', 'Menlo', monospace; font-size: 0.7em; line-height: 1.55; color: var(--ink); white-space: pre-wrap; }
+
+.compare-col { background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 14px 16px; box-shadow: 3px 3px 0 var(--ink); }
+.compare-col.bad { background: #fff5f5; border-color: var(--accent-red); box-shadow: 3px 3px 0 var(--accent-red);}
+.compare-col.good { background: #f0faf2; border-color: var(--accent-green); box-shadow: 3px 3px 0 var(--accent-green);}
+.compare-col h4 { margin: 0 0 8px; font-family: 'ZCOOL KuaiLe'; font-size: 1.05em; }
+
+.flow-arrow { font-family: 'Caveat', cursive; color: var(--accent-orange); font-size: 2em; text-align: center; line-height: 1; }
+
+.audience-card { background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; padding: 16px 18px; box-shadow: 4px 4px 0 var(--ink); text-align: center; }
+.audience-card.boss { background: #fff5f5; border-color: var(--accent-red); box-shadow: 4px 4px 0 var(--accent-red); }
+.audience-card.mate { background: #fffbed; border-color: var(--accent-orange); box-shadow: 4px 4px 0 var(--accent-orange); }
+.audience-card.self { background: #f0faf2; border-color: var(--accent-green); box-shadow: 4px 4px 0 var(--accent-green); }
+.audience-card .a-icon { font-size: 2.2em; margin-bottom: 4px; }
+.audience-card .a-title { font-family: 'ZCOOL KuaiLe'; font-size: 1.1em; margin: 4px 0; }
+.audience-card .a-needs { font-size: 0.78em; color: var(--ink-light); }
+
+.chip { display: inline-block; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 18px; font-family: 'ZCOOL KuaiLe'; font-size: 0.78em; background: #fff; margin: 2px 4px; box-shadow: 2px 2px 0 var(--ink); }
+.chip.b { background: var(--note-blue); }
+.chip.y { background: var(--note-yellow); }
+.chip.p { background: var(--note-pink); }
+.chip.g { background: var(--note-green); }
+.chip.o { background: #ffd9b3; }
+
+.ba-split { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: stretch; margin: 16px 0; }
+.ba-side { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 14px 18px; box-shadow: 4px 4px 0 var(--ink); }
+.ba-side.before { background: #fff5f5; }
+.ba-side.after { background: #f0faf2; }
+.ba-side h4 { margin: 0 0 8px; font-family: 'ZCOOL KuaiLe'; font-size: 1.05em; }
+.ba-side ul { padding-left: 18px; margin: 0; }
+.ba-side li { font-size: 0.85em; line-height: 1.55; margin: 3px 0; }
+.ba-mid { display: flex; align-items: center; justify-content: center; font-family: 'Caveat', cursive; color: var(--accent-orange); font-size: 1.6em; }
+
+.qr-ph { width: 130px; height: 130px; background: repeating-linear-gradient(45deg, var(--ink) 0 5px, transparent 5px 12px), #fff; border: 3px solid var(--ink); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'Caveat', cursive; color: var(--ink-light); box-shadow: 4px 4px 0 var(--ink); font-size: 0.8em; }
+
+.bnd { background: #fff5f5; border: 2px solid var(--accent-red); border-radius: 12px; padding: 12px 14px; box-shadow: 3px 3px 0 var(--accent-red); position: relative; }
+
+.pill { background: #fff; border: 2px solid var(--ink); border-radius: 22px; padding: 10px 16px; box-shadow: 3px 3px 0 var(--ink); display: flex; align-items: center; gap: 12px; font-size: 0.92em; margin: 10px 0; }
+.pill .pill-time { background: var(--accent-yellow); border: 2px solid var(--ink); border-radius: 14px; padding: 2px 10px; font-family: 'ZCOOL KuaiLe'; font-size: 0.85em; flex: 0 0 auto; }
+.pill .pill-text { flex: 1; }
+
+.option-card { background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; padding: 14px 18px; box-shadow: 4px 4px 0 var(--ink); position: relative; }
+.option-card .opt-letter { position: absolute; top: -16px; left: 16px; width: 36px; height: 36px; background: var(--accent-yellow); border: 2px solid var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'ZCOOL KuaiLe'; font-size: 1.1em; box-shadow: 2px 2px 0 var(--ink); }
+
+.case-flow { padding: 0; }
+.case-bubble { background: #d4edda; border: 2px solid var(--ink); border-radius: 14px; padding: 8px 14px; display: inline-block; font-size: 0.85em; font-family: 'ZCOOL XiaoWei'; margin-bottom: 10px; }
+.case-step { font-size: 0.88em; margin: 4px 0; padding-left: 24px; position: relative; }
+.case-step::before { content: '✓'; position: absolute; left: 4px; color: var(--accent-green); font-weight: 700; }
+
+.mascot { position: absolute; right: 20px; bottom: 30px; width: 200px; height: 200px; }
+
+.skeleton-box { background: #fffbed; border: 2px dashed var(--ink); border-radius: 10px; padding: 14px 18px; font-family: 'Patrick Hand', monospace; }
+.skeleton-box .sk-line { font-size: 0.85em; line-height: 1.6; color: var(--ink); }
+.skeleton-box .sk-key { color: var(--accent-blue); font-weight: 700; }
+
+</style>
+</head>
+<body>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ===== 01 封面 ===== -->
+<section data-background-color="#fdf6e3">
+  <div style="height: 100%; display: flex; flex-direction: column; justify-content: center; position: relative;">
+    <div style="margin-bottom: 14px;">
+      <span class="ribbon">第 2 期 · 入门 · 60 分钟</span>
+    </div>
+    <h1 style="margin-bottom: 12px;">
+      日常 <span class="hd-underline">信息处理</span>
+    </h1>
+    <p class="big" style="color: var(--ink-light); margin-bottom: 26px;">
+      把"信息搬运工" <span class="arrow-r">→</span> 变成"信息加工师"
+    </p>
+    <div style="display: flex; gap: 24px; align-items: center;">
+      <div class="note tilt-l">📄 30 页文档<br>→ 1 页摘要</div>
+      <div class="note pink">🎙️ 会议录音<br>→ 决策清单</div>
+      <div class="note blue">📚 知识库<br>直接问，不再翻</div>
+    </div>
+
+    <svg class="mascot" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="120" rx="62" ry="58" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <line x1="100" y1="62" x2="100" y2="40" stroke="#2b2b2b" stroke-width="3"/>
+      <circle cx="100" cy="36" r="6" fill="#e63946" stroke="#2b2b2b" stroke-width="2"/>
+      <rect x="62" y="92" width="76" height="50" rx="8" fill="#c8e6f5" stroke="#2b2b2b" stroke-width="3"/>
+      <circle cx="84" cy="115" r="5" fill="#2b2b2b"/>
+      <circle cx="116" cy="115" r="5" fill="#2b2b2b"/>
+      <path d="M 82 130 Q 100 142, 118 130" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M 38 130 Q 22 110, 30 90" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M 162 130 Q 178 140, 180 158" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="76" y="160" width="48" height="18" rx="4" fill="#ffd166" stroke="#2b2b2b" stroke-width="2"/>
+      <text x="100" y="174" text-anchor="middle" font-family="Patrick Hand" font-size="13" fill="#2b2b2b">S2</text>
+    </svg>
+  </div>
+  <div class="page-num">01 / 22</div>
+  <div class="foot-chip">Hermes Agent 培训营 · 第 2 期</div>
+</section>
+
+<!-- ===== 02 上期回顾 ===== -->
+<section>
+  <h2>📋 上期作业回顾 · <span class="hd-underline">3 份高分样本</span></h2>
+  <div class="divider-doodle"></div>
+
+  <div class="grid-3" style="margin-top: 14px;">
+    <div class="card">
+      <div class="tag">学员 A · 检查标准</div>
+      <p class="small" style="margin: 8px 0;">"日期、金额必须回引原文段落；原文没说的，标'未明确'，不要替我推测。"</p>
+      <p class="small muted" style="margin: 0;">→ 把责任分清楚了 ⭐</p>
+    </div>
+    <div class="card">
+      <div class="tag" style="background: var(--note-pink);">学员 B · 我的修改</div>
+      <p class="small" style="margin: 8px 0;">"AI 把'下周跟进'写成了'本周跟进'，我对照原文改回来。"</p>
+      <p class="small muted" style="margin: 0;">→ 这就是人机协作 ⭐</p>
+    </div>
+    <div class="card">
+      <div class="tag" style="background: var(--note-blue);">学员 C · 目标</div>
+      <p class="small" style="margin: 8px 0;">"输出要让我老板看完不用追问任何细节。"</p>
+      <p class="small muted" style="margin: 0;">→ 质量标准前置 ⭐</p>
+    </div>
+  </div>
+
+  <div class="bnd" style="margin-top: 26px;">
+    <p class="small" style="margin: 0;">
+      <b>共性问题：很多同学的【检查标准】还是太空</b> ——只写"准确性高"。<br>
+      好的检查标准 = <b>动词 + 名词</b>：标注未明确 / 回引原文 / 禁止编造。
+    </p>
+  </div>
+
+  <div class="page-num">02 / 22</div>
+  <div class="foot-chip">模块 1 · 开场（0:00 – 0:08）</div>
+</section>
+
+<!-- ===== 03 痛点切入 ===== -->
+<section>
+  <h2><span class="hd-underline red">每天 2.6 小时</span>，花在"找资料读资料"</h2>
+  <div class="divider-doodle"></div>
+
+  <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; margin-top: 18px;">
+    <div>
+      <p class="big" style="margin-bottom: 16px;">8 小时工作日里，<b>三分之一</b>在做信息搬运。</p>
+
+      <div class="pill">
+        <div class="pill-time">30 min</div>
+        <div class="pill-text">早上翻昨天会议纪要找一个待办</div>
+      </div>
+      <div class="pill">
+        <div class="pill-time">60 min</div>
+        <div class="pill-text">上午读一份 30 页 PRD</div>
+      </div>
+      <div class="pill">
+        <div class="pill-time">40 min</div>
+        <div class="pill-text">下午翻知识库找一个流程</div>
+      </div>
+      <div class="pill">
+        <div class="pill-time">20 min</div>
+        <div class="pill-text">晚上整理今天会议的录音</div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+      <div style="font-size: 5em; line-height: 1; color: var(--accent-red); font-family: 'ZCOOL KuaiLe';">2.6h</div>
+      <p class="muted" style="margin: 10px 0;">每天 / 每个知识工作者</p>
+      <div class="note tilt-r" style="margin-top: 24px; background: var(--note-yellow);">
+        这一期，<br>把 <b>2.6 小时</b> 还给你
+      </div>
+    </div>
+  </div>
+
+  <div class="page-num">03 / 22</div>
+  <div class="foot-chip">模块 1 · 开场</div>
+</section>
+
+<!-- ===== 04 路线图 ===== -->
+<section>
+  <h2>这 60 分钟 · <span class="hd-underline">五件事</span></h2>
+  <div class="divider-doodle"></div>
+
+  <div class="timeline">
+    <div class="tl-line"></div>
+    <div class="tl-item">
+      <div class="tl-circle">🗺️</div>
+      <div class="tl-num">10 min</div>
+      <div class="tl-label">4 类信息处理任务</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-circle">🎬</div>
+      <div class="tl-num">18 min</div>
+      <div class="tl-label">现场演示</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-circle">🚗</div>
+      <div class="tl-num">6 min</div>
+      <div class="tl-label">行业案例</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-circle">✍️</div>
+      <div class="tl-num">13 min</div>
+      <div class="tl-label">学员跟练</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-circle">🎁</div>
+      <div class="tl-num">5 min</div>
+      <div class="tl-label">答疑+作业</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 50px; text-align: center;">
+    <p class="big">
+      一句话承诺：今天结束，你带走的不只是模板，<br>
+      还有把 <span class="hd-underline">信息搬运</span> 变成 <span class="hd-underline">信息加工</span> 的方法。
+    </p>
+  </div>
+
+  <div class="page-num">04 / 22</div>
+  <div class="foot-chip">模块 1 · 开场</div>
+</section>
+
+<!-- ===== 05 4类任务总览 ===== -->
+<section>
+  <h2>4 类信息处理任务 · <span class="hd-underline">信息加工四象限</span></h2>
+  <div class="divider-doodle"></div>
+
+  <div class="grid-4" style="margin-top: 28px;">
+    <div class="task-card">
+      <div class="t-num">1</div>
+      <div class="t-icon">📦</div>
+      <div class="t-title">资料整理</div>
+      <div class="t-sub">主题 / 结论<br>待办 / 风险</div>
+    </div>
+    <div class="task-card">
+      <div class="t-num">2</div>
+      <div class="t-icon">📄</div>
+      <div class="t-title">长文摘要</div>
+      <div class="t-sub">区分受众<br>老板/同事/自己</div>
+    </div>
+    <div class="task-card">
+      <div class="t-num">3</div>
+      <div class="t-icon">🎙️</div>
+      <div class="t-title">会议纪要</div>
+      <div class="t-sub">背景 / 决议<br>待办 / 风险</div>
+    </div>
+    <div class="task-card">
+      <div class="t-num">4</div>
+      <div class="t-icon">📚</div>
+      <div class="t-title">知识库问答</div>
+      <div class="t-sub">基于材料回答<br>没找到说没找到</div>
+    </div>
+  </div>
+
+  <div class="note tilt-l" style="margin-top: 36px;">
+    你 <b>90%</b> 的"读资料"工作 <span class="arrow-r">→</span> 都在这 4 类里。
+  </div>
+
+  <div class="page-num">05 / 22</div>
+  <div class="foot-chip">模块 2 · 4 类任务（0:08 – 0:18）</div>
+</section>
+
+<!-- ===== 06 任务1 资料整理 ===== -->
+<section>
+  <h2>① 资料整理 · <span class="hd-underline">四要素提取</span></h2>
+  <div class="divider-doodle"></div>
+
+  <div class="grid-2" style="margin-top: 18px;">
+    <div class="card">
+      <div class="tag">📍 业务场景</div>
+      <p style="margin: 8px 0 0;">项目材料、用户反馈、行业资讯堆在一起</p>
+      <p class="muted small" style="margin: 6px 0 0;">→ 要拆成结构化清单</p>
+    </div>
+
+    <div class="card" style="background: var(--note-yellow);">
+      <div class="tag" style="background: var(--accent-blue); color: #fff;">🎯 关键提示要点</div>
+      <p style="margin: 8px 0;"><b>四要素提取：</b></p>
+      <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+        <span class="chip g">主题</span>
+        <span class="chip y">结论</span>
+        <span class="chip p">待办</span>
+        <span class="chip" style="background: #ffd1d1;">风险</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bnd" style="margin-top: 24px;">
+    <p style="margin: 0;"><b>⚠️ 边界提醒：</b> 不能编造原文没说的<b>判断</b>。原文只列了一堆事实，你不能让 AI 自己加上"因此应该 XX"。</p>
+  </div>
+
+  <div class="page-num">06 / 22</div>
+  <div class="foot-chip">4 类任务 · ①</div>
+</section>
+
+<!-- ===== 07 任务2 长文摘要 ===== -->
+<section>
+  <h2>② 长文摘要 · <span class="hd-underline">区分受众是杠杆</span></h2>
+  <div class="divider-doodle"></div>
+
+  <p style="margin-top: 8px;">
+    <b>同一份文档，三个受众，三份摘要</b> —— 这是信息加工最有杠杆的动作。
+  </p>
+
+  <div class="grid-3" style="margin-top: 22px;">
+    <div class="audience-card boss">
+      <div class="a-icon">👔</div>
+      <div class="a-title">给老板</div>
+      <div class="a-needs">只看 <b>结论</b><br>+ 关键决策<br>+ 风险</div>
+    </div>
+    <div class="audience-card mate">
+      <div class="a-icon">🤝</div>
+      <div class="a-title">给同事</div>
+      <div class="a-needs">保留 <b>细节</b><br>方便他执行<br>含时间节点</div>
+    </div>
+    <div class="audience-card self">
+      <div class="a-icon">🧑‍💻</div>
+      <div class="a-title">给自己</div>
+      <div class="a-needs">纯 <b>todo</b> 清单<br>知道接下来<br>做什么</div>
+    </div>
+  </div>
+
+  <div class="bnd" style="margin-top: 24px;">
+    <p style="margin: 0;"><b>⚠️ 边界提醒：</b> 摘要里的关键数据必须能 <b>回溯到原文段落</b> ——这是反幻觉的最强约束。</p>
+  </div>
+
+  <div class="page-num">07 / 22</div>
+  <div class="foot-chip">4 类任务 · ②</div>
+</section>
+
+<!-- ===== 08 任务3 会议纪要 ===== -->
+<section>
+  <h2>③ 会议纪要 · <span class="hd-underline">没责任人 = 没待办</span></h2>
+  <div class="divider-doodle"></div>
+
+  <div class="grid-4" style="margin-top: 18px;">
+    <div class="card">
+      <div class="tag">①</div>
+      <h3 style="margin: 6px 0 4px;">背景</h3>
+      <p class="small muted" style="margin: 0;">主题<br>参会方</p>
+    </div>
+    <div class="card" style="background: #f0faf2;">
+      <div class="tag" style="background: var(--accent-green); color: #fff;">②</div>
+      <h3 style="margin: 6px 0 4px;">关键决议</h3>
+      <p class="small muted" style="margin: 0;">✅ 拍了什么板</p>
+    </div>
+    <div class="card" style="background: var(--note-yellow);">
+      <div class="tag" style="background: var(--accent-orange); color: #fff;">③</div>
+      <h3 style="margin: 6px 0 4px;">待办</h3>
+      <p class="small muted" style="margin: 0;">任务/责任人/截止</p>
+    </div>
+    <div class="card" style="background: #fff5f5; border-color: var(--accent-red);">
+      <div class="tag" style="background: var(--accent-red); color: #fff;">④</div>
+      <h3 style="margin: 6px 0 4px;">风险</h3>
+      <p class="small muted" style="margin: 0;">⚠️ 待确认事项</p>
+    </div>
+  </div>
+
+  <div class="note tilt-r" style="margin-top: 28px; background: var(--note-pink); font-size: 1em;">
+    重点强调：<b>没有责任人的待办，就不是待办。</b>
+  </div>
+
+  <div class="bnd" style="margin-top: 18px;">
+    <p style="margin: 0;"><b>⚠️ 边界提醒：</b> 缺失的信息标 <b>"待确认"</b>，绝对不能让 AI 替你猜责任人。</p>
+  </div>
+
+  <div class="page-num">08 / 22</div>
+  <div class="foot-chip">4 类任务 · ③</div>
+</section>
+
+<!-- ===== 09 任务4 知识库问答 ===== -->
+<section>
+  <h2>④ 知识库问答 · <span class="hd-underline">两句话破幻觉</span></h2>
+  <div class="divider-doodle"></div>
+
+  <div style="margin-top: 18px;">
+    <p>
+      场景：你不想再翻员工手册、运营 SOP、产品文档 —— 你想<b>直接问</b>。
+    </p>
+  </div>
+
+  <div class="grid-2" style="margin-top: 18px;">
+    <div class="card" style="background: var(--note-blue);">
+      <div class="tag" style="background: var(--accent-blue); color: #fff;">第一句话 · 让它老实</div>
+      <p class="big" style="margin: 8px 0; font-size: 1.05em;">"基于以下资料回答，<br>每个结论后面带上引用段落"</p>
+      <p class="small muted" style="margin: 0;">→ 不能瞎编</p>
+    </div>
+
+    <div class="card" style="background: var(--note-pink);">
+      <div class="tag" style="background: var(--accent-red); color: #fff;">第二句话 · 让它认怂</div>
+      <p class="big" style="margin: 8px 0; font-size: 1.05em;">"如果资料里没找到答案，<br>请说'未找到相关信息'"</p>
+      <p class="small muted" style="margin: 0;">→ 宁可承认不知道</p>
+    </div>
+  </div>
+
+  <div class="note tilt-l" style="margin-top: 28px; background: var(--note-yellow);">
+    没找到答案时，让 AI 说 <b>"未找到"</b> —— 比让它给个差不多的答案要 <b>安全得多</b>。
+  </div>
+
+  <div class="page-num">09 / 22</div>
+  <div class="foot-chip">4 类任务 · ④</div>
+</section>
+
+<!-- ===== 10 通用骨架 ===== -->
+<section>
+  <h2>4 类任务 · <span class="hd-underline">通用提示词骨架</span></h2>
+  <div class="divider-doodle"></div>
+
+  <p style="margin-top: 8px;">这就是第 1 期 5 要素的 <b>"信息处理特化版"</b> —— 你已经会用了，只是换了个壳。</p>
+
+  <div class="code-paper" style="margin-top: 14px;">【目标】把 [信息类型] 变成 [输出类型]
+
+【输入】（粘贴材料）
+
+【关注重点】XXX 主题 / 给 YYY 受众
+
+【输出格式】结构化清单 / 表格 / 摘要
+
+【边界】
+- 原文未明确的，标 "待确认"，不要编造
+- 涉及金额/日期/人名，回引原文段落
+- 没找到答案，请说 "未找到相关信息"</div>
+
+  <div class="note pink tilt-r" style="margin-top: 26px;">
+    📸 截图保存 —— 复制粘贴就能用
+  </div>
+
+  <div class="page-num">10 / 22</div>
+  <div class="foot-chip">4 类任务 · 通用骨架</div>
+</section>
+
+<!-- ===== 11 演示标题 ===== -->
+<section>
+  <h2>现场演示 · <span class="hd-underline">30 页 → 1 页 → 3 个受众</span></h2>
+  <div class="divider-doodle"></div>
+
+  <p style="margin-top: 12px;">
+    手上一份 <b>30 页脱敏 PRD</b>（半年前的真实项目）—— 我们要把它变成 1 页摘要，再变成 3 个受众的不同版本。
+  </p>
+
+  <div class="grid-4" style="margin-top: 24px;">
+    <div class="card" style="background: #fff5f5; border-color: var(--accent-red); box-shadow: 4px 4px 0 var(--accent-red);">
+      <div class="tag" style="background: var(--accent-red); color: #fff;">R1 · 4 min</div>
+      <h3 style="margin: 6px 0 4px;">模糊摘要</h3>
+      <p class="small" style="margin: 0;">"帮我总结一下"<br>→ 看输出问题</p>
+    </div>
+    <div class="card" style="background: #f0faf2; border-color: var(--accent-green); box-shadow: 4px 4px 0 var(--accent-green);">
+      <div class="tag" style="background: var(--accent-green); color: #fff;">R2 · 8 min</div>
+      <h3 style="margin: 6px 0 4px;">结构化摘要</h3>
+      <p class="small" style="margin: 0;">通用骨架填入<br>→ 看对比</p>
+    </div>
+    <div class="card" style="background: var(--note-yellow); border-color: var(--accent-orange); box-shadow: 4px 4px 0 var(--accent-orange);">
+      <div class="tag" style="background: var(--accent-orange); color: #fff;">R3 · 4 min</div>
+      <h3 style="margin: 6px 0 4px;">多受众版本</h3>
+      <p class="small" style="margin: 0;">任务接力<br>→ 老板/同事/自己</p>
+    </div>
+    <div class="card" style="background: var(--note-blue);">
+      <div class="tag" style="background: var(--accent-blue); color: #fff;">R4 · 2 min</div>
+      <h3 style="margin: 6px 0 4px;">提炼模板</h3>
+      <p class="small" style="margin: 0;">受众分层<br>通用方法</p>
+    </div>
+  </div>
+
+  <div class="page-num">11 / 22</div>
+  <div class="foot-chip">模块 3 · 现场演示（0:18 – 0:36）</div>
+</section>
+
+<!-- ===== 12 Round 1 ===== -->
+<section>
+  <h2>Round 1 · <span class="hd-underline red">"帮我总结一下这份文档"</span></h2>
+  <div class="divider-doodle"></div>
+
+  <div class="grid-2" style="margin-top: 14px;">
+    <div class="compare-col bad">
+      <h4>📝 我说的话</h4>
+      <div class="code-paper">[ 粘贴 30 页 PRD ]
+
+帮我总结一下这份文档。</div>
+    </div>
+
+    <div class="compare-col bad">
+      <h4>🤖 输出问题</h4>
+      <ul class="cross">
+        <li><b>重点偏</b>：背景占了一大半，决策只一句</li>
+        <li><b>长度不可控</b>：800 字 —— 给老板太长，给同事太短</li>
+        <li><b>关键决策丢</b>：原文 P12 "砍掉一个模块" 没拎出来</li>
+        <li><b>没引用页码</b>：哪句话来自哪一页，无法核对</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note tilt-r" style="margin-top: 22px; background: var(--note-pink);">
+    模糊提问 = 让 AI 给 <b>"中位数理解"</b>，永远不是你最想要的版本。
+  </div>
+
+  <div class="page-num">12 / 22</div>
+  <div class="foot-chip">演示 · Round 1（0:18 – 0:22）</div>
+</section>
+
+<!-- ===== 13 Round 2 提示词 ===== -->
+<section>
+  <h2>Round 2 · <span class="hd-underline">结构化摘要提示</span></h2>
+  <div class="divider-doodle"></div>
+
+  <div class="code-paper" style="margin-top: 10px;">【目标】生成可发给老板的 1 页执行摘要
+
+【输入】（粘贴 30 页 PRD）
+
+【关注重点】
+- 业务目标 + 关键决策
+- 人力/预算需求
+- 已识别风险
+
+【输出格式】
+1. 一句话总结（30 字以内）
+2. 业务目标（3-5 条）
+3. 关键决策与依据（决策 → 依据原文 P5）
+4. 人力/预算需求（表格）
+5. 风险与待确认（带 ⚠️）
+
+【边界】
+- 引用具体数字必须回引原文页码
+- 我没明确问的，不要展开
+- 篇幅不超过 1 页</div>
+
+  <div class="page-num">13 / 22</div>
+  <div class="foot-chip">演示 · Round 2（0:22 – 0:30）</div>
+</section>
+
+<!-- ===== 14 Round 2 输出对比 ===== -->
+<section>
+  <h2>Round 2 · <span class="hd-underline">输出对比</span></h2>
+  <div class="divider-doodle"></div>
+
+  <div class="grid-2" style="margin-top: 12px;">
+    <div class="compare-col bad">
+      <h4>❌ Round 1 输出</h4>
+      <ul class="cross small">
+        <li>背景占大半，结论只一句</li>
+        <li>800 字 · 长度不可控</li>
+        <li>关键决策丢失</li>
+        <li>没有引用</li>
+        <li>风险埋在段落里</li>
+      </ul>
+    </div>
+
+    <div class="compare-col good">
+      <h4>✅ Round 2 输出</h4>
+      <ul class="tick small">
+        <li>"一句话总结"在最上面</li>
+        <li>关键决策每条带 P5 / P12 页码</li>
+        <li>篇幅控制在 1 页</li>
+        <li>风险单独一栏 ⚠️</li>
+        <li>人力/预算用表格化呈现</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note tilt-l" style="margin-top: 22px; background: var(--note-yellow);">
+    同一份 30 页文档，输出从 <b>"800 字散文"</b> 变成 <b>"1 页执行摘要"</b> —— 这就是结构化提示的力量。
+  </div>
+
+  <div class="page-num">14 / 22</div>
+  <div class="foot-chip">演示 · Round 2 对比</div>
+</section>
+
+<!-- ===== 15 Round 3 多受众 ===== -->
+<section>
+  <h2>Round 3 · <span class="hd-underline">任务接力 · 多受众版本</span></h2>
+  <div class="divider-doodle"></div>
+
+  <p style="margin-top: 8px;">基于 Round 2 的执行摘要，让 Hermes 再生成两个版本 ——</p>
+
+  <div class="grid-3" style="margin-top: 22px;">
+    <div class="audience-card boss">
+      <div class="a-icon">👔</div>
+      <div class="a-title">v1 · 给老板</div>
+      <div style="text-align: left; margin-top: 12px;">
+        <p class="small" style="margin: 0;"><b>1 页执行摘要</b></p>
+        <ul class="tick small" style="margin: 6px 0;">
+          <li>一句话总结</li>
+          <li>关键决策 + 页码</li>
+          <li>风险 ⚠️</li>
+        </ul>
+        <p class="small muted" style="margin: 0;">用于：拍板</p>
+      </div>
+    </div>
+
+    <div class="audience-card mate">
+      <div class="a-icon">🤝</div>
+      <div class="a-title">v2 · 给同事</div>
+      <div style="text-align: left; margin-top: 12px;">
+        <p class="small" style="margin: 0;"><b>500 字 · 含细节</b></p>
+        <ul class="tick small" style="margin: 6px 0;">
+          <li>背景 + 工作范围</li>
+          <li>配合方</li>
+          <li>时间节点</li>
+        </ul>
+        <p class="small muted" style="margin: 0;">用于：执行</p>
+      </div>
+    </div>
+
+    <div class="audience-card self">
+      <div class="a-icon">🧑‍💻</div>
+      <div class="a-title">v3 · 给自己</div>
+      <div style="text-align: left; margin-top: 12px;">
+        <p class="small" style="margin: 0;"><b>纯 todo 清单</b></p>
+        <ul class="tick small" style="margin: 6px 0;">
+          <li>任务 / 截止</li>
+          <li>前置输入</li>
+          <li>Markdown 格式</li>
+        </ul>
+        <p class="small muted" style="margin: 0;">用于：跟踪</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note pink tilt-r" style="margin-top: 26px;">
+    一次读完，<b>三次复用</b> —— 这是信息加工最有杠杆的工作流。
+  </div>
+
+  <div class="page-num">15 / 22</div>
+  <div class="foot-chip">演示 · Round 3 多受众</div>
+</section>
+
+<!-- ===== 16 Round 4 模板 ===== -->
+<section>
+  <h2>🎁 你的核心礼物 · <span class="hd-underline">受众分层模板</span></h2>
+  <div class="divider-doodle"></div>
+
+  <div class="skeleton-box" style="margin-top: 18px;">
+    <p class="sk-line"><span class="sk-key">第一步：</span> 先问<b>"给谁看？"</b></p>
+    <p class="sk-line" style="padding-left: 24px;">→ 给老板（要判断）</p>
+    <p class="sk-line" style="padding-left: 24px;">→ 给同事（要行动）</p>
+    <p class="sk-line" style="padding-left: 24px;">→ 给自己（要跟踪）</p>
+    <br>
+    <p class="sk-line"><span class="sk-key">第二步：</span> 再问<b>"看完要做什么？"</b></p>
+    <p class="sk-line" style="padding-left: 24px;">→ 拍板 / 执行 / 跟进</p>
+    <br>
+    <p class="sk-line"><span class="sk-key">第三步：</span> 反推<b>格式</b></p>
+    <p class="sk-line" style="padding-left: 24px;">→ 拍板 = 结论 + 风险</p>
+    <p class="sk-line" style="padding-left: 24px;">→ 执行 = 步骤 + 时间</p>
+    <p class="sk-line" style="padding-left: 24px;">→ 跟进 = todo + 截止</p>
+  </div>
+
+  <div style="margin-top: 22px; text-align: center;">
+    <p class="big">这套思路用在 <b>所有信息处理任务</b> 上都成立。</p>
+    <p class="muted" style="margin-top: 8px;">📸 请截图、保存、收藏。</p>
+  </div>
+
+  <div class="page-num">16 / 22</div>
+  <div class="foot-chip">演示 · Round 4 提炼</div>
+</section>
+
+<!-- ===== 17 行业案例 ===== -->
+<section>
+  <h2>🚗 行业实战 · <span class="hd-underline">某车企售后手册原子化</span></h2>
+  <div class="divider-doodle"></div>
+
+  <div class="ba-split" style="margin-top: 12px;">
+    <div class="ba-side before">
+      <h4>🔧 以前 · 1 小时翻手册</h4>
+      <ul>
+        <li>售后手册 <b>几千份</b>，每年还在增</li>
+        <li>遇故障：在几千份里翻</li>
+        <li>查目录 → 翻章节 → 对故障码</li>
+        <li>找处置流程 …</li>
+      </ul>
+      <p class="small" style="margin: 10px 0 0; color: var(--accent-red);">
+        <b>平均一次 1 小时 · 车主在车间干等</b>
+      </p>
+    </div>
+
+    <div class="ba-mid">→</div>
+
+    <div class="ba-side after">
+      <h4>💡 现在 · 5 分钟问 Hermes</h4>
+      <div class="case-flow">
+        <div class="case-bubble">
+          💬 <b>企微一句话：</b><br>
+          "某车型 X 故障码，<br>处置流程是什么？"
+        </div>
+        <div class="case-step">处置步骤（带操作图）</div>
+        <div class="case-step">注意事项</div>
+        <div class="case-step">引用了哪份手册哪一页</div>
+      </div>
+      <p class="small" style="margin: 10px 0 0; color: var(--accent-green);">
+        <b>1 小时 → 5 分钟 · 准确率 100%</b>
+      </p>
+    </div>
+  </div>
+
+  <div style="margin-top: 18px; text-align: center;">
+    <span class="chip g">Skill · 手册原子化</span>
+    <span class="chip y">上下文 · 车型+故障码</span>
+    <span class="chip p">校验 · 引用页码</span>
+    <span class="chip b">Agent · 检索整合</span>
+    <span class="chip o">Chat · 企微一句话</span>
+  </div>
+
+  <p class="small muted" style="text-align: center; margin-top: 14px;">
+    → 你不需要会原子化，只需对 Hermes 说 <b>"基于这份资料回答，没找到就说没找到"</b>
+  </p>
+
+  <div class="page-num">17 / 22</div>
+  <div class="foot-chip">模块 4 · 行业案例（0:36 – 0:42）</div>
+</section>
+
+<!-- ===== 18 跟练任务 ===== -->
+<section>
+  <h2>✍️ 学员跟练 · <span class="hd-underline">3 选 1</span></h2>
+  <div class="divider-doodle"></div>
+
+  <div class="grid-3" style="margin-top: 22px;">
+    <div class="option-card">
+      <div class="opt-letter">A</div>
+      <h3 style="margin: 12px 0 4px;">会议记录 → 纪要</h3>
+      <p class="small muted" style="margin: 0;">
+        出"背景 / 决议 / 待办（含责任人+截止）/ 风险"
+      </p>
+    </div>
+
+    <div class="option-card" style="background: var(--note-yellow);">
+      <div class="opt-letter">B</div>
+      <h3 style="margin: 12px 0 4px;">长文档 → 老板版摘要</h3>
+      <p class="small muted" style="margin: 0;">
+        5+ 页文档 → 1 页执行摘要<br>
+        用今天演示的模板
+      </p>
+    </div>
+
+    <div class="option-card" style="background: var(--note-pink);">
+      <div class="opt-letter">C</div>
+      <h3 style="margin: 12px 0 4px;">客户反馈 → 分类 + 待办</h3>
+      <p class="small muted" style="margin: 0;">
+        提取主题 / 合并相似 / 列出行动项
+      </p>
+    </div>
+  </div>
+
+  <div class="note tilt-l" style="margin-top: 28px; background: var(--note-yellow); font-size: 1em;">
+    <b>三个提醒：</b><br>
+    ① 用<b>你自己手头真实的一份材料</b>（脱敏）—— 这样作业最有用<br>
+    ② 一定写【边界】 —— 这是上周很多人没写好的<br>
+    ③ 9 分钟跑出来就行，不追求完美
+  </div>
+
+  <div class="page-num">18 / 22</div>
+  <div class="foot-chip">模块 5 · 学员跟练（0:42 – 0:55）</div>
+</section>
+
+<!-- ===== 19 答疑高频 ===== -->
+<section>
+  <h2>答疑 · <span class="hd-underline">两个高频问题</span></h2>
+  <div class="divider-doodle"></div>
+
+  <div class="grid-2" style="margin-top: 18px;">
+    <div class="card">
+      <div class="tag" style="background: var(--note-blue);">Q1</div>
+      <h3 style="margin: 8px 0;">材料太长喂不进去？</h3>
+      <ul class="tick small">
+        <li><b>分段喂</b>：50 页拆 5 段，分别摘要再合并</li>
+        <li><b>先压缩再细化</b>：先粗摘要，再追问关心部分</li>
+        <li><b>用大上下文窗口模型</b>：长文档优选大窗口</li>
+      </ul>
+    </div>
+
+    <div class="card" style="background: var(--note-pink);">
+      <div class="tag" style="background: var(--accent-red); color: #fff;">Q2</div>
+      <h3 style="margin: 8px 0;">怎么让 AI 不"自由发挥"？</h3>
+      <p class="big" style="margin: 12px 0;">一句话搞定 ⤵</p>
+      <div class="code-paper" style="margin: 0; font-size: 0.65em; padding: 10px 14px;">【边界】基于以下材料回答，
+没找到就说"未找到相关信息"。</div>
+      <p class="small muted" style="margin: 8px 0 0;">→ 这一句能解决 80% 幻觉</p>
+    </div>
+  </div>
+
+  <div class="page-num">19 / 22</div>
+  <div class="foot-chip">模块 6 · 答疑收尾（0:55 – 1:00）</div>
+</section>
+
+<!-- ===== 20 课后作业 ===== -->
+<section>
+  <h2>📋 课后作业 · <span class="hd-underline">提交 5 部分</span></h2>
+  <div class="divider-doodle"></div>
+
+  <p style="margin-top: 8px;">
+    选你工作里 <b>真实的一份信息处理任务</b>，跑通一次，提交 5 部分到企微群表格 ——
+  </p>
+
+  <div class="grid-3" style="margin-top: 22px;">
+    <div class="card">
+      <div class="tag">①</div>
+      <h3 style="margin: 6px 0 4px;">原始材料</h3>
+      <p class="small muted" style="margin: 0;">脱敏后</p>
+    </div>
+    <div class="card">
+      <div class="tag" style="background: var(--note-blue);">②</div>
+      <h3 style="margin: 6px 0 4px;">5 要素提示</h3>
+      <p class="small muted" style="margin: 0;">含【边界】</p>
+    </div>
+    <div class="card">
+      <div class="tag" style="background: var(--note-pink);">③</div>
+      <h3 style="margin: 6px 0 4px;">Hermes 输出 v1</h3>
+      <p class="small muted" style="margin: 0;">第一版结果</p>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top: 22px;">
+    <div class="card" style="background: var(--note-yellow); border-color: var(--accent-orange);">
+      <div class="tag" style="background: var(--accent-orange); color: #fff;">④ ⭐ 本周新增</div>
+      <h3 style="margin: 6px 0 4px;">多受众版本</h3>
+      <p class="small muted" style="margin: 0;">
+        再生成 2 个不同受众的版本<br>
+        （老板/同事/自己 任选 2 个）
+      </p>
+    </div>
+
+    <div class="card" style="background: #fff5e6; border-color: var(--accent-red);">
+      <div class="tag" style="background: var(--accent-red); color: #fff;">⑤</div>
+      <h3 style="margin: 6px 0 4px;">你的修改</h3>
+      <p class="small muted" style="margin: 0;">
+        改了什么 · 为什么改
+      </p>
+    </div>
+  </div>
+
+  <div class="note tilt-r" style="margin-top: 22px; background: var(--note-yellow); font-size: 1em;">
+    <b>第 4 项是这周重点</b> —— 检验你是不是真把"受众分层"用起来了。
+  </div>
+
+  <div class="page-num">20 / 22</div>
+  <div class="foot-chip">模块 6 · 课后作业</div>
+</section>
+
+<!-- ===== 21 进度回顾 ===== -->
+<section>
+  <h2>两期下来 · <span class="hd-underline">你学到了什么</span></h2>
+  <div class="divider-doodle"></div>
+
+  <div class="grid-2" style="margin-top: 22px;">
+    <div class="card" style="background: var(--note-blue);">
+      <div class="tag" style="background: var(--accent-blue); color: #fff;">第 1 期 · 学到</div>
+      <ul class="tick" style="margin-top: 6px;">
+        <li>5 个核心概念（Agent/Chat/Skill/上下文/校验）</li>
+        <li>5 要素基础任务提示模板</li>
+        <li>"AI 给初稿，人来拍板"的红线</li>
+      </ul>
+    </div>
+
+    <div class="card" style="background: var(--note-green);">
+      <div class="tag" style="background: var(--accent-green); color: #fff;">第 2 期 · 学到</div>
+      <ul class="tick" style="margin-top: 6px;">
+        <li>4 类信息处理任务（资料/摘要/纪要/问答）</li>
+        <li>受众分层模板（老板/同事/自己）</li>
+        <li>"基于材料回答 / 没找到说没找到"破幻觉</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top: 32px; text-align: center;">
+    <p class="huge">
+      <span class="hd-underline">两期合起来</span><br>
+      你已经能处理 60% 以上的"信息处理类"工作。
+    </p>
+  </div>
+
+  <div class="page-num">21 / 22</div>
+  <div class="foot-chip">收尾 · 进度回顾</div>
+</section>
+
+<!-- ===== 22 第3期预告 ===== -->
+<section data-background-color="#fdf6e3">
+  <div style="text-align: center; padding-top: 30px;">
+    <span class="ribbon green">下周三 同一时间 见</span>
+    <h2 style="margin: 18px 0 8px; font-size: 1.8em;">第 3 期 · <span class="hd-underline">文档与内容生产</span></h2>
+    <p class="muted big" style="margin-bottom: 30px;">把"写不出"变成"改一改"</p>
+
+    <div style="display: flex; gap: 18px; justify-content: center; margin-bottom: 36px;">
+      <div class="note tilt-l">📋 方案大纲<br>从 0 到 1</div>
+      <div class="note pink">💬 客服话术<br>批量生成</div>
+      <div class="note blue tilt-r">📝 公众号草稿<br>需求梳理</div>
+    </div>
+
+    <div class="divider-doodle" style="max-width: 480px; margin: 0 auto;"></div>
+
+    <p class="huge" style="margin: 30px 0 18px;">
+      第 1 期：AI 把时间还给你<br>
+      第 2 期：把信息搬运还给你<br>
+      <span class="hd-underline red">第 3 期：把"写"的负担还给你。</span>
+    </p>
+
+    <a class="cta" href="#">下周三见 · 第 3 期等你</a>
+
+    <p class="muted small" style="margin-top: 30px;">
+      Hermes Agent 培训营 · 第 2 期 · 完
+    </p>
+  </div>
+  <div class="page-num">22 / 22</div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+Reveal.initialize({
+  width: 1280,
+  height: 720,
+  margin: 0.04,
+  hash: true,
+  controls: true,
+  progress: true,
+  slideNumber: false,
+  transition: 'slide',
+  backgroundTransition: 'fade'
+});
+</script>
+</body>
+</html>

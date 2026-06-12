@@ -39,9 +39,9 @@ def render_slides() -> list[Path]:
             url = HTML_FILE.as_uri() + f"?print-pdf#/{idx - 1}"
             # use hash navigation to jump to specific slide
             target = HTML_FILE.as_uri() + f"#/{idx - 1}"
-            page.goto(target, wait_until="networkidle")
+            page.goto(target, wait_until="domcontentloaded", timeout=60000)
             # give Reveal a beat to apply layout + fonts to load
-            page.wait_for_timeout(800)
+            page.wait_for_timeout(2500)
             # ensure correct slide is shown
             page.evaluate(f"Reveal.slide({idx - 1})")
             page.wait_for_timeout(400)

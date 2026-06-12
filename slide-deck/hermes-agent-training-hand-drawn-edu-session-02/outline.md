@@ -123,6 +123,31 @@ Four connected process cards.
 
 ---
 
+## Slide 3b (犯错示范)
+
+**Type**: Activity
+**Filename**: 03b-slide-mistake-demo.png
+
+// NARRATIVE GOAL
+用故意犯错演示让学员在笑声中感受“输出不验证”的危险。零基础学员从此不会再盲目信任 AI。
+
+// KEY CONTENT
+Headline: 如果 AI 做周报，但搞错了关键数字？
+Sub-headline: 一个故意犯错的周报，你能找出几个问题？
+Body:
+- 故意插入的错误：日期、金额、人名、结论各 1 处
+- 弹幕/举手：你发现了几个？哪个最致命？
+- 核心信息：AI 的输出 = 草稿，不是定稿
+
+// VISUAL
+A fake weekly report with 4 red-highlighted errors and a magnifying glass icon.
+
+// LAYOUT
+Layout: single-question + image
+Top headline, left report preview, right error checklist.
+
+---
+
 ## Slide 4 of 10
 
 **Type**: Content

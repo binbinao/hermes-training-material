@@ -52,22 +52,23 @@ Style Rules:
 **Filename**: 01-slide-cover.png
 
 // NARRATIVE GOAL
-建立第一期课程主题：从零认识 `Hermes Agent`。
+建立第一期课程主题：从零认识 `Hermes Agent`。用学员日常痛点做钩子，让零基础学员在前 10 分钟就有"这和我有关"的感觉。
 
 // KEY CONTENT
 Headline: 第 1 期｜认识 `Hermes Agent`
-Sub-headline: 听懂它是什么、能做什么、不能做什么
+Sub-headline: 如果你每周花 2 小时整理信息——这一小时帮你省掉一半
 Body:
 - 面向非研发零基础员工
 - 课程目标：建立正确心智模型
 - 产出：一份基础任务提示模板
+- 破冰互动（弹幕/举手）：你每周花最多时间的是 A.整理纪要 B.汇总周报 C.写方案 D.找文件？
 
 // VISUAL
-Professional vector illustration of a business employee using a chat interface to guide an AI assistant. Clean white workspace, navy panels, gold highlight on “Start”.
+Professional vector illustration of a business employee using a chat interface to guide an AI assistant. Clean white workspace, navy panels, gold highlight on “Start”. Small “破冰投票” badge visible.
 
 // LAYOUT
 Layout: title-hero
-Left title block, right hero illustration, bottom small course metadata card.
+Left title block, right hero illustration, bottom small course metadata card with “课前互动：你每周花最多时间的事？” teaser.
 
 ---
 
