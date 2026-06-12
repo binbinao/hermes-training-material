@@ -1,298 +1,387 @@
-# Slide Deck Outline
+# 第 1 期 · 认识 Hermes Agent & 日常信息处理 · 课件大纲
 
-**Topic**: 第 1 期：认识 `Hermes Agent`
-**Style**: corporate
-**Dimensions**: clean + professional + geometric + balanced
-**Audience**: 公司内部非研发零基础员工
-**Language**: zh
-**Slide Count**: 10 slides
-**Generated**: 2026-05-11 13:55
+> **总时长：** 90 分钟 · **总页数：** 31 页
+> **核心信息：** 从一次性问答 → 到可复用的 AI 工作流（本期先解决"看见 → 用得上"）
+> **学习节奏：** 看懂（封面-14）→ 用起来（15-25）→ 收尾（26-31）
+> **本期一句话：** Hermes 是你新来的实习生——聪明、肯干、24 小时在线，但需要你交代清楚、最后把关。
 
 ---
 
-<STYLE_INSTRUCTIONS>
-Design Aesthetic: Clean, structured, professional business style with white background, navy hierarchy, gold emphasis, and crisp grid alignment. The visual tone should feel suitable for Tencent Academy internal training: credible, calm, and approachable.
+## 段 1 · 封面 + 课程地图（页 1-2 · 3 min）
 
-Background:
-  Texture: Clean digital background, no decorative texture.
-  Base Color: Pure White (#FFFFFF), with light gray content zones (#F3F4F6).
+### 01 · 课程封面
 
-Typography:
-  Headlines: Bold geometric sans-serif appearance, strong navy color, concise and readable.
-  Body: Clear humanist sans-serif appearance, dark gray text, comfortable spacing.
+- **页面标题：** 认识 Hermes Agent · 第 1 期
+- **副标题：** 从一次性问答 → 到可复用的 AI 工作流
+- **核心元素：**
+  - 大标题
+  - 三个要点提示：
+    - 90 分钟 · 4 个现场 Demo
+    - 全程不写一行代码，中文说人话就行
+    - 课后带走 3 招可复用工作流
+  - 课程信息：每周三 19:00–20:30 · 共 4 期 · 讲师 + 助教信息
+- **讲者要点：** 30 秒开场。问候后抛钩子——"举个手：今天你花在'整理资料、复制粘贴、改格式'上的时间，超过 1 小时的？"先让大家有体感，再进正题。
 
-Color Palette:
-  Primary Text: Navy (#1E3A5F) - headlines and key terms.
-  Background: Pure White (#FFFFFF) - main slide background.
-  Accent 1: Gold (#C9A227) - emphasis, milestones, highlights.
-  Accent 2: Light Navy (#3D5A80) - secondary structures and icons.
-  Success: Green (#059669) - safe practices and completion.
-  Alert: Red (#DC2626) - risks, boundaries, warnings.
-  Neutral: Light Gray (#F3F4F6) - cards and section backgrounds.
+### 02 · 课程地图定位
 
-Visual Elements:
-  - Structured grids, clean cards, outlined professional icons.
-  - Simple diagrams, flow arrows, comparison tables, checklist blocks.
-  - Original vector-style illustrations only; do not use internet images or logos.
-
-Density Guidelines:
-  - Balanced density: one key message per slide, 3-5 bullet points maximum.
-  - Strong whitespace and clear hierarchy.
-
-Style Rules:
-  Do: Use consistent grid alignment, navy/gold accents, professional icons, clean visual hierarchy.
-  Don't: Use playful doodles, heavy decoration, crowded text, informal illustration style, logos, or footers.
-</STYLE_INSTRUCTIONS>
+- **页面标题：** 4 期路径 · 你现在在第 1 期
+- **核心信息：**
+  - 4 期路径图，本期 = 第 1 期（认识 Hermes + 日常信息处理）
+  - 4 期一句话定位：
+    - 第 1 期 · 认识 & 信息处理 —— **用得上**（今天）
+    - 第 2 期 · 文档生产 & 数据流程 —— **用得好**
+    - 第 3 期 · 通过 Chat 定义 Skill —— **能复用**
+    - 第 4 期 · 综合实战 & 毕业作品 —— **会沉淀**
+  - 本期学完的标志：能独立用 Hermes 完成"摘要 / 纪要 / 知识库问答"任意一招
+- **讲者要点：** 1 分钟讲清"4 期路线图"，强调本期是入门，难度最低、但是后面所有内容的地基。
 
 ---
 
-## Slide 1 of 10
+## 段 2 · 引子 · 为什么开这门课（页 3-5 · 8 min）
 
-**Type**: Cover
-**Filename**: 01-slide-cover.png
+### 03 · 为什么开这门课
 
-// NARRATIVE GOAL
-建立第一期课程主题：从零认识 `Hermes Agent`。
+- **页面标题：** 每天 8 小时，多少花在"复制粘贴"上？
+- **核心信息：** 一个普通知识工作者的 8 小时拆分
+  - 2.0h —— 整理资料 / 写周报 / 做会议纪要
+  - 2.0h —— 改文档 / 抠表格 / 回邮件
+  - 1.6h —— 开会 / 对齐 / 找人找文件
+  - 2.4h —— **真正用于思考和创造**
+  - 结论：约 **70% 的时间** 花在"搬运信息"而非"创造价值"上
+- **引语：** "我们不是缺时间，是把时间花在了机器更擅长的事情上。"
+- **讲者要点：** 2 分钟共情。点名一两个具体场景（"上周你是不是为了拼一份周报，在 5 个群里翻聊天记录？"），让大家感到"这就是我"。
 
-// KEY CONTENT
-Headline: 第 1 期｜认识 `Hermes Agent`
-Sub-headline: 听懂它是什么、能做什么、不能做什么
-Body:
-- 面向非研发零基础员工
-- 课程目标：建立正确心智模型
-- 产出：一份基础任务提示模板
+### 04 · 学员画像 & 你将带走什么
 
-// VISUAL
-Professional vector illustration of a business employee using a chat interface to guide an AI assistant. Clean white workspace, navy panels, gold highlight on “Start”.
+- **页面标题：** 4 期之后，你能带走什么？
+- **核心信息：** 3 个明确产出
+  - ① **3-5 个可复用 Skill** —— 把今天的"一次性操作"沉淀成"一键调用"
+  - ② **一份个人 AI 使用方案** —— 知道哪些活交给 AI、哪些必须自己来
+  - ③ **一群同行社群** —— 遇到问题有人答，看别人怎么用受启发
+- **适合谁：** 每天和文档/数据/会议打交道的人——PM、售前、运营、HR、行政、研发都适用；**不需要任何技术背景**
+- **讲者要点：** 1 分钟。强调一句："这不是一门工具科普课，是一门'把活干完'的产出课——每节课你都会带走能直接用的东西。"
 
-// LAYOUT
-Layout: title-hero
-Left title block, right hero illustration, bottom small course metadata card.
+### 05 · 4 期路径总览
 
----
-
-## Slide 2 of 10
-
-**Type**: Content
-**Filename**: 02-slide-why-learn.png
-
-// NARRATIVE GOAL
-解释为什么非研发员工需要学习 `Hermes Agent`。
-
-// KEY CONTENT
-Headline: 为什么这门课从“认识”开始？
-Sub-headline: 先建立正确预期，后面才会用得稳
-Body:
-- AI 工具不是万能按钮，而是协作伙伴
-- 日常工作中大量任务适合被整理、拆解、生成初稿
-- 真正的能力来自：会定义任务、会补充上下文、会检查结果
-
-// VISUAL
-Three-card diagram: “任务定义” → “上下文补充” → “结果校验”, with an AI assistant icon supporting the workflow.
-
-// LAYOUT
-Layout: three-card-flow
-Three horizontal cards with arrow connectors.
+- **页面标题：** 4 期路径：从认识工具到沉淀 Skill
+- **核心信息：** 4 个节点的能力递进
+  - 认识（第 1 期）—— 听懂 Hermes 是什么、敢用、会用基础三招
+  - 文档生产（第 2 期）—— 从零写出专业文档、让数据自动成表
+  - 定义 Skill（第 3 期）—— 把反复用的 prompt 存成专属 Skill
+  - 实战（第 4 期）—— 串联成完整工作流，产出毕业作品
+- **副层级：** 入门（1）→ 进阶（2）→ 沉淀（3-4）
+- **讲者要点：** 1 分钟建立全景图。强调"每期都建立在上一期之上，别缺课"。
 
 ---
 
-## Slide 3 of 10
+## 段 3 · 概念区 · 听懂 Hermes（页 6-14 · 18 min）
 
-**Type**: Content
-**Filename**: 03-slide-one-sentence.png
+### 06 · Hermes 是什么
 
-// NARRATIVE GOAL
-给出 `Hermes Agent` 的非技术化定义。
+- **页面标题：** Hermes 不是又一个聊天机器人
+- **核心信息：** 3 个要点
+  - **是什么** —— 一个懂你、能连你工作系统的 AI 助理（不只是聊天，还能办事）
+  - **怎么用** —— 中文自然语言，像给同事交代任务一样说清楚就行
+  - **能给你** —— 不只是一次回答，而是可沉淀、可复用的工作能力
+- **对比锚点：**
+  - 不是百度（搜索引擎，给你一堆链接自己挑）
+  - 不是公网 ChatGPT（聊得好，但碰不到你的工作系统和内部数据）
+  - 是**腾讯内部、能连企微/文档/知识库、数据合规**的那一个
+- **讲者要点：** 2 分钟。一句话定调："把它当成一个新来的、很聪明的实习生，而不是一个搜索框。"
 
-// KEY CONTENT
-Headline: 一句话理解 `Hermes Agent`
-Sub-headline: 通过聊天理解任务、结合上下文、协助完成工作的 AI 助手
-Body:
-- 不是单纯聊天工具
-- 不是完全替人决策的系统
-- 更像一个可持续协作的工作助手
+### 07 · 5 个核心概念（上）
 
-// VISUAL
-Central definition card with three surrounding icons: chat bubble, context folder, completed checklist.
+- **页面标题：** 5 个核心概念 · 上半部分
+- **核心信息：** 三个最基础的词，各一句话 + 一个类比
+  - **Agent（智能体）** —— 能理解任务、自己拆步骤、调用工具去完成的"数字员工"。类比：不是计算器，是会办事的助理。
+  - **Chat（对话）** —— 你和 Hermes 沟通的方式，自然语言一来一回。类比：和同事发消息布置工作。
+  - **Skill（技能）** —— 把一套固定的做法打包，下次一键调用。类比：实习生学会的"标准动作"，不用每次重教。
+- **记忆口诀：** Agent 是"谁"在干、Chat 是"怎么"交代、Skill 是"沉淀"下来的本事
+- **讲者要点：** 2 分钟，三词各 1 句话，配类比落地。
 
-// LAYOUT
-Layout: hub-spoke
-Central navy definition card, three surrounding light-gray cards.
+### 08 · 5 个核心概念（下）
 
----
+- **页面标题：** 5 个核心概念 · 下半部分
+- **核心信息：** 另外两个进阶词
+  - **上下文记忆** —— 在一次对话里，它记得你前面说过的话，不用每句重复背景。类比：连续对话的同事，不是每次都失忆的客服。注意：跨对话不一定记得，重要信息要重新交代。
+  - **校验机制** —— 它会给依据、可追溯来源，但**不保证 100% 准确**，关键内容要你复核。类比：实习生交的初稿，签字前你得过一遍。
+- **5 词速记卡：**
+  | 概念 | 一句话 | 类比 |
+  |---|---|---|
+  | Agent | 会办事的数字员工 | 能干活的实习生 |
+  | Chat | 自然语言交代任务 | 发消息布置工作 |
+  | Skill | 打包的标准动作 | 学会的固定流程 |
+  | 上下文记忆 | 记得本次对话 | 不失忆的同事 |
+  | 校验机制 | 给依据但要复核 | 初稿需签字 |
+- **讲者要点：** 2 分钟。强调"上下文记忆"和"校验机制"是用好它的关键，后面边界部分会展开。
 
-## Slide 4 of 10
+### 09 · Demo 1：把"乱糟糟"变"可执行"
 
-**Type**: Content
-**Filename**: 04-slide-key-concepts.png
+- **页面标题：** Demo 1 · 你的"乱糟糟"丢进来试试
+- **核心信息：** 现场演示——把一段零散需求丢给 Hermes，让它出结构化 todo 清单
+  - **现场输入示例：** "下周要办个 20 人的部门团建，预算 1 万，要订场地、安排交通、定餐、买点小礼品，周五前给领导一个方案。"
+  - **期望输出：** 一份带负责人/截止时间的 todo 清单（场地预订 / 交通安排 / 餐饮 / 礼品采购 / 方案撰写），自动拆成可执行步骤
+  - **看点：** 它如何把一段大白话拆成有结构、有优先级、可分工的清单
+- **互动：** 邀请 1 位学员现场提供一个自己真实的"乱糟糟"需求，当场试
+- **讲者要点：** 3 分钟，含现场输入。重点演示"输入越随意、它越能帮你理清楚"。
 
-// NARRATIVE GOAL
-建立关键概念词表，降低后续学习门槛。
+### 10 · 能用 vs 必须复核 决策表
 
-// KEY CONTENT
-Headline: 5 个基础概念先听懂
-Sub-headline: 后续每一期都会反复用到
-Body:
-- `Agent`：围绕任务行动的 AI 助手
-- `Chat`：人与 Hermes 协作的主要入口
-- `Skill`：高频任务的方法沉淀
-- 上下文：背景、材料、目标和限制
-- 校验：用户必须承担的判断环节
+- **页面标题：** 什么时候放心用 · 什么时候必须复核
+- **核心信息：** 两栏对照
+  | ✅ 放心用（低风险、省时间） | ⚠️ 必须复核（高风险、要把关） |
+  |---|---|
+  | 资料整理、归纳、改写 | 关键数字、金额、百分比 |
+  | 初稿、草稿、提纲 | 人名、职务、单位名称 |
+  | 格式转换、翻译润色 | 日期、截止时间、节点 |
+  | 头脑风暴、起标题 | 对外承诺、合同条款 |
+  | 长文摘要、要点提炼 | 法律 / 财务 / 合规结论 |
+- **判断口诀：** "对内、初稿、低风险" → 放心用；"对外、定稿、要负责" → 必须复核
+- **讲者要点：** 2 分钟。这张表是本期最实用的一页，建议学员截图收藏。
 
-// VISUAL
-Clean glossary table with five icon rows: assistant, chat, skill card, folder, checkmark shield.
+### 11 · 边界：不替你判断
 
-// LAYOUT
-Layout: glossary-table
-Two-column table: concept and plain-language explanation.
+- **页面标题：** 边界 1 · 它不替你做判断
+- **核心信息：**
+  - Hermes 给的是"初稿和选项"，**拍板的永远是你**
+  - 越重要的决定，越要人来审——它能列出 A/B/C 方案的利弊，但选哪个、要不要发出去，是你的责任
+  - 反例：直接把它生成的方案不看就转发给领导 → 出了问题是你的锅，不是它的
+- **一句话：** 它负责"给选项"，你负责"做决定"
+- **讲者要点：** 1.5 分钟。
 
----
+### 12 · 边界：不保证 100% 准确
 
-## Slide 5 of 10
+- **页面标题：** 边界 2 · 它会偶尔"一本正经地胡说"
+- **核心信息：**
+  - AI 有"幻觉"——会用很笃定的语气说出错误的数字、不存在的引用
+  - 关键数字、人名、日期、引用来源，**必须回原文核对**
+  - 实操建议：让它"标注每条信息的出处"，方便你快速核验
+  - 典型翻车场景：财报数字、政策条款、技术参数——这些一旦错，代价很大
+- **一句话：** 它很自信，但你要会怀疑
+- **讲者要点：** 1.5 分钟。可现场举一个"看起来对、其实错"的例子。
 
-**Type**: Content
-**Filename**: 05-slide-can-cannot.png
+### 13 · 边界：不碰敏感数据
 
-// NARRATIVE GOAL
-明确能力边界，防止过度期待。
+- **页面标题：** 边界 3 · 它不碰敏感数据
+- **核心信息：**
+  - 不要直接喂：客户名单、薪酬数据、未公开战略、合同金额、个人隐私
+  - 处理敏感内容前先**脱敏**（把真实姓名/金额替换成代号），处理完再还原
+  - 遵守公司数据红线和信息安全规范——合规是底线，不是建议
+- **一句话：** 方便很重要，但合规是不能踩的红线
+- **讲者要点：** 1.5 分钟。强调"这是会被审计的，不是小事"。
 
-// KEY CONTENT
-Headline: 它能帮你什么？不能替你什么？
-Sub-headline: 先讲边界，才能安全使用
-Body:
-- 能帮：整理信息、拆解任务、生成初稿、辅助分析、沉淀流程
-- 不能替：正式审批、专业结论、敏感决策、责任判断
-- 原则：AI 生成，人来判断
+### 14 · 一句话总结（概念段收束）
 
-// VISUAL
-Two-column comparison: “可以辅助” in green and “必须人工确认” in red, with balanced iconography.
-
-// LAYOUT
-Layout: binary-comparison
-Left/right comparison with central boundary line.
-
----
-
-## Slide 6 of 10
-
-**Type**: Content
-**Filename**: 06-slide-demo-task.png
-
-// NARRATIVE GOAL
-介绍第一期现场演示任务。
-
-// KEY CONTENT
-Headline: 现场演示：把一段资料变成行动清单
-Sub-headline: 看见一次完整的人机协作过程
-Body:
-- 输入：一段会议记录或业务资料
-- 输出：摘要、关键结论、待办事项、风险提醒
-- 重点：逐步补充要求，而不是一次问完
-
-// VISUAL
-Before/after transformation diagram: messy notes on the left, structured action list on the right.
-
-// LAYOUT
-Layout: before-after-flow
-Left input card, middle Hermes processing, right structured output card.
-
----
-
-## Slide 7 of 10
-
-**Type**: Content
-**Filename**: 07-slide-iteration.png
-
-// NARRATIVE GOAL
-演示迭代提问比一次性提问更稳定。
-
-// KEY CONTENT
-Headline: 好结果来自持续澄清
-Sub-headline: 三轮对话让输出更可靠
-Body:
-- 第 1 轮：请总结资料
-- 第 2 轮：请按表格输出
-- 第 3 轮：请区分已确认、待确认和缺少依据的信息
-
-// VISUAL
-Three-step chat timeline with each turn improving the output quality meter.
-
-// LAYOUT
-Layout: vertical-timeline
-Left step numbers, right chat snippets and quality indicator.
+- **页面标题：** 一句话：能用、敢用，但不甩锅给它
+- **核心信息：**
+  - 中心句：**能用、敢用，但不甩锅给它**
+  - 三条边界回顾：不替你判断 / 不保证准确 / 不碰敏感数据
+  - 转场引导："理解了它的脾气，接下来我们就动手——看它到底能帮你干哪三件事。"
+- **讲者要点：** 1 分钟收束概念段，自然引出实操区。
 
 ---
 
-## Slide 8 of 10
+## 段 4 · 实操区 · 日常信息处理 3 招（页 15-20 · 25 min）
 
-**Type**: Content
-**Filename**: 08-slide-prompt-template.png
+### 15 · 第一式：30 页文档 → 1 页摘要
 
-// NARRATIVE GOAL
-给学员第一份可复用提示模板。
+- **页面标题：** 信息处理第一式 · 长文档摘要
+- **核心信息：**
+  - **适用场景：** PRD / 方案 / 合同 / 技术档案 / 长报告，没时间逐字读
+  - **Prompt 模式：** "把这份文档提炼成 1 页要点，按【背景 / 核心需求 / 关键功能 / 风险 / 待确认事项】五个部分输出，每部分不超过 3 条，标注页码出处。"
+  - **关键技巧：** 给它"输出结构"，它就不会给你流水账；要"标注出处"，方便回查
+- **讲者要点：** 2 分钟讲解。强调"摘要的质量取决于你给的结构要求"。
 
-// KEY CONTENT
-Headline: 基础任务提示模板
-Sub-headline: 用 5 个要素说清楚任务
-Body:
-- 目标：希望 Hermes 做什么？
-- 背景：为什么做、给谁看？
-- 输入：有哪些材料？
-- 输出：希望是什么格式？
-- 检查：哪些信息要核验？
+### 16 · Demo 2：30 页 PRD → 1 页要点
 
-// VISUAL
-Five-field prompt form as a clean business template, with gold highlight on “检查”.
+- **页面标题：** Demo 2 · 30 页 PRD 提炼成 1 页
+- **核心信息：** 现场演示——扔一份真实 30 页 PRD（PDF）
+  - **输入：** 上传 PDF + 上一页的摘要 prompt
+  - **输出结构：** 背景 / 核心需求 / 关键功能清单 / 主要风险 / 验收标准
+  - **看点：** 30 页的东西，10 秒出 1 页；再追问"第 3 个功能的技术依赖是什么"，它能定位到原文回答
+- **互动：** 邀请 1 位学员用自己手上的真实文档当场试一遍
+- **讲者要点：** 5 分钟，含现场输入输出。展示"追问"能力——摘要不是终点，能就摘要继续对话。
 
-// LAYOUT
-Layout: form-template
-Large structured form card with five labeled fields.
+### 17 · 第二式：会议录音 → 决策清单
+
+- **页面标题：** 信息处理第二式 · 会议纪要
+- **核心信息：**
+  - **适用场景：** 周会 / 客户会 / 评审会，开完会没人愿意整理纪要
+  - **Prompt 模式：** "根据这段会议录音/文字记录，输出三部分——【关键决策】【待办事项（含负责人和截止时间）】【遗留问题】，待办用表格。"
+  - **关键技巧：** 让它分"决策 / 待办 / 遗留"三类，而不是流水账式复述
+- **讲者要点：** 2 分钟。
+
+### 18 · Demo 3：会议录音 → 决策清单
+
+- **页面标题：** Demo 3 · 录音直接出决策清单
+- **核心信息：** 现场演示——扔一段约 10 分钟的会议录音
+  - **输入：** 录音文件（或转写文字）+ 上一页 prompt
+  - **输出：** 关键决策 3 条 + 待办表格（事项 / 负责人 / 截止）+ 遗留问题 2 条
+  - **看点：** 从"听一遍录音 30 分钟"到"10 秒出可发群的纪要"
+- **讲者要点：** 5 分钟。现场强调"会一散，纪要就出来了，再也不用周五补纪要"。
+
+### 19 · 第三式：知识库问答
+
+- **页面标题：** 信息处理第三式 · 知识库问答
+- **核心信息：**
+  - **适用场景：** 团队 wiki / 产品手册 / 法规库 / 维修手册——内容多、翻起来慢
+  - **Prompt 模式：** "基于这个知识库，回答：【你的问题】。请给出答案并标注引用的原文章节。"
+  - **关键技巧：** 关键是"标注引用"——让答案可追溯，不是凭空生成
+- **讲者要点：** 2 分钟。
+
+### 20 · Demo 4：知识库直接问，不再翻
+
+- **页面标题：** Demo 4 · 知识库直接问
+- **核心信息：** 现场演示——挂上一个团队 wiki / 手册链接
+  - **输入：** wiki 链接 + 一个自然语言问题（如"报销流程里，超过 5000 元需要谁审批？"）
+  - **输出：** 秒级回答 + 原文引用章节
+  - **看点：** 从"在 wiki 里搜半天还找不到"到"直接问、秒回、带出处"
+- **讲者要点：** 5 分钟。引出案例区——"这一招放大到企业级，就是接下来的真实案例"。
 
 ---
 
-## Slide 9 of 10
+## 段 5 · 案例区 · 真实场景（页 21-25 · 20 min）
 
-**Type**: Content
-**Filename**: 09-slide-practice.png
+### 21 · 行业实战 1：车企"助理 Skill"
 
-// NARRATIVE GOAL
-说明课堂跟练和课后作业。
+- **页面标题：** 案例 · 某车企「助理 Skill」
+- **核心信息：** 行业实战案例
+  - **痛点：** 领导群里一句"下午 3 点开会"，要手动建会议、拉人、写文档、发邮件、建待办——一套下来 15-20 分钟
+  - **方案：** 在企微群里对 Hermes 说一句话，自动串联"建会议 + 建文档 + 发邮件 + 建待办"四个系统
+  - **效果：** 20 min → 15 s，效率约 **80 倍**
+  - **启示：** 重复的多步骤操作，最适合打包成 Skill
+- **讲者要点：** 4 分钟。
 
-// KEY CONTENT
-Headline: 本期跟练与作业
-Sub-headline: 用自己的工作任务练一次
-Body:
-- 课堂跟练：用示例材料生成摘要、待办和风险点
-- 课后作业：选择一个轻量任务，写出 5 要素提示词
-- 提交内容：原始任务 + 提示词 + 输出结果 + 人工检查说明
+### 22 · 行业实战 2：售后手册原子化
 
-// VISUAL
-Checklist card with three deliverables and a small upload/submission icon.
+- **页面标题：** 案例 · 某车企售后手册原子化
+- **核心信息：** 行业实战案例
+  - **痛点：** 故障检索要翻数百页 PDF，平均 1h+，还要交叉比对多个文档
+  - **方案：** 维修手册导入知识库 → 自然语言提问"故障代码 P1A00 的维修步骤" → 秒级返回 + 原文引用
+  - **效果：** 1h → 5min，准确率近 100%
+  - **启示：** 这正是"第三式·知识库问答"的企业级放大版
+- **讲者要点：** 4 分钟。和页 20 的 Demo 呼应——"刚才你看到的，就是这家车企在用的"。
 
-// LAYOUT
-Layout: checklist
-Three checklist rows with subtle gold completion marks.
+### 23 · 内部实战 1：架构师 5 份 PDF
+
+- **页面标题：** 案例 · 我的一天 · 架构师
+- **核心信息：** 内部实战案例
+  - **痛点：** 客户发来 5 份技术架构 PDF（共 80 页），需提炼成技术档案摘要给售前
+  - **方案：** 一次扔 5 份 PDF → "提炼各产品核心能力、技术架构、适用场景，并对照输出成一张表"
+  - **效果：** 半天 → 10 min
+  - **启示：** 这是"第一式·摘要"的多文档对比升级版
+- **讲者要点：** 4 分钟。强调"多文档对照"是单文档摘要的进阶。
+
+### 24 · 内部实战 2：PM 30 份友商公告
+
+- **页面标题：** 案例 · 我的一天 · PM
+- **核心信息：** 内部实战案例
+  - **痛点：** 积压 30 份友商发布会公告 / 新闻稿，需汇总成竞品动态周报
+  - **方案：** 扔 30 份链接/文档 → "按日期整理各家发布重点，标注与我方产品的差异和威胁点"
+  - **效果：** 2 天 → 30 min
+  - **启示：** 信息聚合 + 视角加工，AI 帮你从"读完"到"读出门道"
+- **讲者要点：** 4 分钟。
+
+### 25 · 案例总结
+
+- **页面标题：** 4 个案例的共同点
+- **核心信息：**
+  - 共同模式：**扔材料 → 一句话指令 → 自动出活**
+  - 关键都在于"把任务结构化"——你说得越清楚要什么结构，它给得越好
+  - 这 4 个案例今天还是"手动操作"，到第 3 期，它们都能变成"一键 Skill"
+- **讲者要点：** 4 分钟收束，自然引出课后作业。
 
 ---
 
-## Slide 10 of 10
+## 段 6 · 收尾区 · 作业 + 答疑（页 26-30 · 12 min）
 
-**Type**: Back Cover
-**Filename**: 10-slide-back-cover.png
+### 26 · 课后作业
 
-// NARRATIVE GOAL
-总结第一期核心收获并连接下一期。
+- **页面标题：** 课后作业 · 用 Hermes 处理本周一份真实资料
+- **核心信息：** 三步走
+  - **选材：** 从手边挑一份真实资料——一份 PDF / 一段会议录音 / 一个 wiki 链接，任选其一
+  - **处理：** 套用今天三招之一（摘要 / 纪要 / 知识库问答）
+  - **保存：** 把输入和输出截图保存，下节课交流
+- **提交方式：** 企业微信 / 课程社群
+- **截止时间：** 下节课前 24h
+- **作业意义：** "学会"和"用过一次"之间差着一道坎——这个作业就是帮你迈过去
+- **讲者要点：** 2 分钟布置。强调"哪怕只做一招也行，关键是真的动手一次"。
 
-// KEY CONTENT
-Headline: 先会定义任务，再让 Hermes 帮你做事
-Body:
-- 记住：`Hermes` 是协作助手，不是最终责任人
-- 带走：基础任务提示模板
-- 下一期：用 `Hermes` 完成日常信息处理
+### 27 · Q&A
 
-// VISUAL
-Clean closing slide with a task template card moving toward a structured information board.
+- **页面标题：** Q&A · 你的问题，现场答
+- **核心信息：**
+  - 现场收集 3-5 个真实提问
+  - 预设几个高频问题兜底：
+    - "它会不会把我的资料泄露出去？"（数据合规说明）
+    - "回答错了怎么办？"（复核机制）
+    - "我不会写 prompt 怎么办？"（说人话就行，下节课系统教）
+- **讲者要点：** 5 分钟。没人提问时用预设问题破冰。
 
-// LAYOUT
-Layout: closing-summary
-Large statement at top, three takeaway cards below.
+### 28 · 下节预告
+
+- **页面标题：** 下节课 · 第 2 期 · 文档生产 & 数据流程
+- **核心信息：**
+  - 一句话预告："这期学会了'读'，下期学'写'——从零写出专业文档，让散乱数据自动成表。"
+  - 从"省时间"升级到"省脑子"
+  - 课后准备：带一份你最近要写的真实文档需求（周报/方案/邮件均可）
+- **讲者要点：** 1 分钟。
+
+### 29 · 课程地图定位
+
+- **页面标题：** 你在第 1 期 · 已完成
+- **核心信息：**
+  - 4 期时间线 + "第 1 期" 标记为已完成 ✓
+  - 进度提示：1/4 完成，地基已打好
+- **讲者要点：** 0.5 分钟。给学员一个"已完成一阶段"的成就感。
+
+### 30 · 本期小结
+
+- **页面标题：** 三个 takeaway
+- **核心信息：**
+  - **认知：** Hermes 是新来的实习生——聪明、肯干、需要你交代清楚、最后你把关
+  - **能力：** 掌握三招——长文摘要 / 会议纪要 / 知识库问答
+  - **边界：** 能用、敢用，但不甩锅——不替你判断、不保证准确、不碰敏感数据
+- **讲者要点：** 1.5 分钟。这三句话是本期的"考点"，建议带学员齐念一遍。
+
+---
+
+## 段 7 · 封底（页 31 · 1 min）
+
+### 31 · 课程结束页
+
+- **页面标题：** 谢谢 · 下周三 19:00 见
+- **核心信息：**
+  - 4 句收束语：AI 生成 · 人来判断 · 结果可追溯 · 风险需复核
+  - 副标：工具不会替代你，但用工具的人，会替代不用的人
+  - CTA：扫码进入课程社群，提交作业、互相交流
+- **讲者要点：** 0.5 分钟道别。
+
+---
+
+## 时间分配汇总
+
+| 段 | 页码 | 时长 | 占比 |
+|---|:---:|:---:|:---:|
+| 封面 + 课程地图 | 1-2 | 3 min | 3% |
+| 引子 | 3-5 | 8 min | 9% |
+| 概念区 | 6-14 | 18 min | 20% |
+| 实操区（Demo 密集） | 15-20 | 25 min | 28% |
+| 案例区 | 21-25 | 20 min | 22% |
+| 收尾 | 26-30 | 12 min | 13% |
+| 封底 | 31 | 1 min | 1% |
+| **合计** | **31** | **90 min** | **100%** |
+
+> 注：概念区 18 分钟为讲者时长，**4 个 Demo 总时长 18 分钟**（页 9/16/18/20），是本期核心引擎。
+
+---
+
+## 关键设计决策
+
+1. **3 段节奏：** 看懂 → 用起来 → 案例化（与课程"用得上 → 用得好 → 能复用"主线一致）
+2. **每个案例统一排版：** 行业实战 + 我的一天（与 `infographic/index.html` 结构一致）
+3. **Demo 优先：** 4 个 Demo 占 18 分钟（20%），确保动手感；每个 Demo 都给出可直接复制的 prompt 示例
+4. **可复用性：** 所有案例内容均抽象为"扔材料 + 一句话指令 + 输出结构"，下一期直接升级为 Skill
+5. **数据红线前置：** 三条边界（页 11-13）放在概念区中段，不放最后，避免学员带着错误印象做作业
+6. **作业具体到能落地：** "用 Hermes 处理本周一份真实资料"——指向第 16/18/20 三个 Demo 的复刻路径
+7. **Demo 与案例呼应：** 页 20 知识库 Demo ↔ 页 22 车企手册案例；页 16 摘要 Demo ↔ 页 23 架构师案例，强化"个人技巧 → 企业放大"的认知
