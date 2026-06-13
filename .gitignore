@@ -35,3 +35,12 @@ node_modules/
 dist/
 build/
 *.egg-info/
+
+# Temporary backups
+_backup-*/
+
+# Prompt files (intermediate generation files)
+prompts/
+
+# Claude local data
+.claude/
