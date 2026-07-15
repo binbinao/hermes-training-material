@@ -1,0 +1,6 @@
+车机语音助手 2.0
+- 唤醒率 optimize：noisy 场景还是偏低，本周补了 2w 条噪声语料，重训中
+- 多方言 support：法务确认语料版权 ing，blocked，等回复
+- 情感识别 PoC：跑通 baseline，accuracy 61%，样本太少不敢下结论
+- next week: 等训练结果 + 追法务 + 情感识别扩样本
+- risk: 版权不批的话多方言这条线要延
