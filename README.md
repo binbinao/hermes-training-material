@@ -10,9 +10,14 @@
 
 | 目录 | 内容 |
 |------|------|
-| `infographic/` | **课程介绍 PPT**（招生用 · 13 页）· `index.md` 内容源 + `index.html` 渲染稿 |
+| `slide-deck/` | 四期 Slide Deck 索引、逐页大纲、生图 Prompt 与产出 PNG/PPTX/PDF |
+| `docs/` | 四期案例 / 练习的输入材料（Markdown、PDF、Excel 等，供学员实操） |
+| `infographic/` | **课程介绍 PPT**（招生用 · 13 页）· `index.md` 内容源 + `lib/reveal/` 渲染库 |
 | `projects/hermes-training-pptx/` | 四期授课 PPT 工程（**pptxgenjs / Node.js** 渲染）· 含 pptxgen / output |
-| `slide-deck/` | 四期 Slide Deck 索引与产出清单（outline-index / prompt-index / output-manifest） |
+| `projects/ai-report-mining/` | 独立项目：AI 报告挖掘（与培训主题无关，保留待迁出） |
+| `frontend/` | Vite + Tailwind 的前端 PPT 渲染管线（原生 JS） |
+| `scripts/` | 一次性工具脚本（PPT 备注 / PPTX 构建 / PDF 转换等） |
+| `references/` | 参考资料（大体积二进制文件，由 Git LFS 管理） |
 
 > **内容与样式分离**：`outline.md`、`infographic/index.md` 及各索引文档只描述内容与结构，不含视觉风格；视觉风格仅由渲染层（`projects/.../pptxgen/*.js` 或独立 `index.html`）决定。
 
@@ -35,7 +40,7 @@
 
 - **课程介绍 PPT（招生用）**：`infographic/`
   - `index.md`：内容源（纯文字，13 页结构）
-  - `index.html`：渲染稿，16:9，用浏览器打开即可演示，可转 PPTX/PDF
+  - `lib/reveal/`：vendored reveal.js 渲染库（渲染稿按需生成）
 - **四期授课 PPT 工程**：`projects/hermes-training-pptx/`
   - `pptxgen/`：pptxgenjs 渲染脚本（`style.js` 风格层 / `components.js` 组件层 / `build-session-NN.js` 渲染入口 / `sample.js` 样板验证）
   - `output/`：渲染产出 PPTX
@@ -63,6 +68,18 @@ npm run build:sample         # 渲染 4 页样板 → output/session-01-sample.p
 然后在 `package.json` 加一条 `build:session-NN` 脚本。
 
 ---
+
+## 大文件管理（Git LFS）
+
+所有 `.pptx` / `.pdf` / `.png` / `.jpg` / `.gif` / `.xlsx` / `.xls` 大文件由 **Git LFS** 管理（规则见 `.gitattributes`）。
+克隆或拉取前请确保已安装 `git lfs`：
+
+```bash
+git lfs install
+git lfs pull        # 拉取大文件真实内容
+```
+
+> 历史大文件已通过 `git lfs migrate import` 迁移；首次推送 LFS 对象与重写后的历史需 `git push --force`。
 
 ## 受众与定位
 

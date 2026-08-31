@@ -22,6 +22,9 @@ slide-deck/                          ← content + per-slide AI image prompts (M
     *.png                            ← generated slide images (审核关卡 #3)
     index.html                       ← (optional) standalone rendered deck for the session
 
+docs/                                ← per-session case / exercise input materials (Markdown, PDF, Excel)
+  session-0{1,2,3,4}-inputs/         ← trainee-facing practice inputs per session
+
 projects/hermes-training-pptx/       ← Node.js pipeline → editable PPTX
   package.json                       ← deps (pptxgenjs) + npm run scripts
   pptxgen/style.js                   ← STYLE layer: design tokens (colors / fonts / sizes)
@@ -30,9 +33,17 @@ projects/hermes-training-pptx/       ← Node.js pipeline → editable PPTX
   pptxgen/sample.js                  ← 4-page sample for style approval
   output/                            ← rendered PPTX
 
+projects/ai-report-mining/           ← unrelated side project (AI report mining) — keep, to be extracted
+
+frontend/                            ← Vite + Tailwind PPT rendering pipeline (vanilla JS)
+  src/js/                            ← ppt-controller / route-handler
+  src/styles/                        ← main.css / unified-styles.css
+  scripts/build-slides.js            ← slide build script
+
+scripts/                             ← one-off utility scripts (notes / pptx build / pdf convert)
+
 infographic/                         ← course-intro deck for the 4-session roadmap
   index.md                           ← content-only source of truth (no style)
-  index.html                         ← single-file rendered deck
   lib/reveal/                        ← vendored reveal.js (do not edit)
 ```
 
@@ -107,5 +118,7 @@ There are no tests, no linter config, no CI in this repo. Match the existing JS 
 | Per-slide image prompt | `slide-deck/hermes-agent-training-session-NN/prompts/NN-slide-*.md` |
 | Authoritative inventory of deliverables | `slide-deck/hermes-agent-training-output-manifest.md` |
 | Outline + prompt cross-index | `slide-deck/hermes-agent-training-outline-index.md`, `…-prompt-index.md` |
-| 4-session course-intro deck (招生用) | `infographic/index.md` (content), `infographic/index.html` (rendered) |
+| 4-session course-intro deck (招生用) | `infographic/index.md` (content), `infographic/lib/reveal/` (vendored) |
 | Per-session standalone HTML deck | `slide-deck/hermes-agent-training-session-NN/index.html` (when present) |
+| Per-session case / exercise inputs | `docs/session-0{N}-inputs/` |
+| One-off utility scripts | `scripts/` |
