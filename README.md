@@ -1,6 +1,6 @@
 # Hermes Agent 培训材料
 
-腾讯内部 **Hermes Agent 四期培训**的写作、信息图、PPT 与 Slide Deck 全部源材料。
+**Hermes Agent 四期培训**的写作、信息图、PPT 与 Slide Deck 全部源材料。
 
 > **核心信息**：从一次性问答 → 到可复用的 AI 工作流
 
